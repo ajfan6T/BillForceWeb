@@ -1,25 +1,168 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BILLFORCE: billing, stock, accounts &amp; GST software for your shop</title>
-  <meta name="description" content="BILLFORCE is a free ERP and point of sale for shops, cafés and wholesalers: GST billing, stock, purchases, accounts, payroll and reports. It runs on your Windows PC, works without internet, and your data stays with you.">
+
+  <title>Free GST Billing Software for Windows · BILLFORCE</title>
+  <meta name="description" content="Free GST billing software for shops, cafés and wholesalers. Bills, stock, accounts and GST on your Windows PC — works offline, data stays with you.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0a1020">
+
+  <link rel="canonical" href="https://billforce.in/">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.png">
   <link rel="preload" href="./fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="canonical" href="https://billforce.in/">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="BILLFORCE">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:url" content="https://billforce.in/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="BILLFORCE: run your whole shop from one screen">
-  <meta property="og:description" content="Free GST billing, stock, accounts and payroll for Windows. Works offline. Your data stays on your PC.">
+  <meta property="og:title" content="Free GST billing software for your shop · BILLFORCE">
+  <meta property="og:description" content="Billing, stock, accounts and GST in one Windows app. Free to use, works offline, and your data stays on your computer.">
   <meta property="og:image" content="https://billforce.in/screens/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The BILLFORCE dashboard showing today's sales, cash and bank balances and a 30-day sales chart.">
+
+  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free GST billing software for your shop · BILLFORCE">
+  <meta name="twitter:description" content="Billing, stock, accounts and GST in one Windows app. Free to use, works offline, and your data stays on your computer.">
+  <meta name="twitter:image" content="https://billforce.in/screens/og.jpg">
+  <meta name="twitter:image:alt" content="The BILLFORCE dashboard showing today's sales, cash and bank balances and a 30-day sales chart.">
+
   <link rel="stylesheet" href="./styles.css">
   <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://billforce.in/#organization",
+        "name": "BILLFORCE",
+        "url": "https://billforce.in/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://billforce.in/icon.png",
+          "width": 512,
+          "height": 512
+        },
+        "email": "info@billforce.in",
+        "sameAs": [
+          "https://www.instagram.com/billforce.in/",
+          "https://www.linkedin.com/company/billforce/",
+          "https://github.com/ajfan6T/billforce-releases"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://billforce.in/#website",
+        "url": "https://billforce.in/",
+        "name": "BILLFORCE",
+        "inLanguage": "en-IN",
+        "publisher": { "@id": "https://billforce.in/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://billforce.in/#software",
+        "name": "BILLFORCE",
+        "alternateName": "BILLFORCE billing, stock, accounts and GST software",
+        "description": "BILLFORCE is free billing, stock, accounts and GST software for shops, cafés and wholesalers. It installs on a Windows PC, works offline and keeps your data on your computer.",
+        "url": "https://billforce.in/",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Point of sale and GST billing",
+        "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+        "softwareVersion": "{{VERSION}}",
+        "inLanguage": "en-IN",
+        "image": "https://billforce.in/screens/dashboard.webp",
+        "screenshot": "https://billforce.in/screens/dashboard.webp",
+        "featureList": [
+          "GST billing with CGST, SGST and IGST",
+          "Offline billing, stock and accounts",
+          "Cash, UPI, bank, credit and split payments",
+          "UPI QR code on every bill",
+          "Bills sent on WhatsApp",
+          "58 mm and 80 mm receipt printing",
+          "Purchases, quotations, sales returns and credit notes",
+          "Double-entry accounts, profit and loss, balance sheet, trial balance",
+          "Stock levels, item ledger and low-stock alerts",
+          "Staff logins with permissions",
+          "Automatic backups to a folder, pen drive or OneDrive",
+          "Excel, CSV and PDF exports"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://billforce.in/"
+        },
+        "publisher": { "@id": "https://billforce.in/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://billforce.in/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does BILLFORCE cost anything?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. BILLFORCE is free to download and use." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need the internet?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not for the Windows app: billing, stock, accounts, printing and backups all work offline. The internet is only needed to download BILLFORCE, to send bills on WhatsApp and, if you turn it on, for the optional Supabase cloud copy. Online billing at billit.billforce.in works from any phone or computer with the internet." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I print my logo on bills?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add it in Settings, Business, next to the business name, and choose what the top of the bill shows: logo and name, logo only (when your logo already has the name in it) or name only." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I send a bill on WhatsApp?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Press Save and WhatsApp (Alt+W) on the billing screen, or WhatsApp on a saved bill. The customer's chat opens with a short message typed in. With online billing the message has a link the customer taps to see the bill, so just press Send. In the Windows app the bill picture is copied: click in the message box, press Ctrl+V, then Send." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work for a business run by partners?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add each partner with their share of profit in Accounts, Partners. Record what each one invests, expenses they pay from their own pocket and what they take out; BILLFORCE keeps every partner's balance and shares the profit by their ratio when the year is closed." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I start again with empty data?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The owner can use Reset data in Settings, Backup and recovery, with their password. Delete every bill and accounts entry and keep your items and customers, or delete everything. A safety backup is saved first, so you can undo it." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I update to a new version?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Download the new Billforce-Setup.exe from the website and run it. Your data and backups are kept." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which printers work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Any printer installed in Windows, including 58 mm and 80 mm thermal receipt printers. Choose yours in Settings, Receipt and printer and bills print straight to it." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can several computers share the same data?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes: sign in at billit.billforce.in from every phone and computer, and they all work on the same books. You can also run your own server edition: run it on one computer or a server and open BILLFORCE in the browser of the others. The Windows app keeps its data on one PC." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use BILLFORCE on a Mac or Linux?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Run the BILLFORCE server edition (with Docker or Node.js) and use it in your web browser." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
