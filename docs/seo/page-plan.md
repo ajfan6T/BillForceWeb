@@ -19,7 +19,12 @@ Rules for every page
 
 ---
 
-## 1. `/free-gst-billing-software/`
+## 1. `/free-gst-billing-software/` — **built 18 Nov 2026**
+
+Live at `website/free-gst-billing-software/index.html`, in the sitemap with
+`priority 0.9`, and linked from the homepage footer. Sibling links point at the
+homepage's `#tour`, `#features` and `#mac-linux` sections until pages 2 and 3
+exist, so nothing 404s in the meantime.
 
 **Intent:** the head query. Shops looking for a free alternative to paid tools.
 
