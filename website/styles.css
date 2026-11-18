@@ -343,6 +343,10 @@ pre code { background: none; padding: 0; color: inherit; overflow-wrap: normal; 
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { color: var(--text-2); }
 
+/* Centred pair of buttons in a centred section */
+.center-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 26px; }
+@media (max-width: 600px) { .center-actions .btn { flex: 1 1 100%; } }
+
 /* Final call to action */
 .cta { position: relative; overflow: hidden; background: var(--ink); color: var(--ink-text); text-align: center; isolation: isolate; }
 .cta::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(700px 360px at 50% 120%, rgba(37, 99, 235, 0.5), transparent 70%), radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.2px) 0 0 / 26px 26px; }
