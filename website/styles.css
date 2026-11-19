@@ -295,6 +295,7 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
 .tabs button:hover { color: var(--text); }
 .tabs button[aria-selected='true'] { background: var(--ink); color: #fff; }
 .tour-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.tour-panel figure { margin: 0; }
 .tour-panel figcaption { text-align: center; color: var(--text-2); max-width: 720px; margin: 6px auto 0; }
 .js .tour-panel[hidden] { display: none; }
 
@@ -404,6 +405,9 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
   .top .wrap { gap: 10px; }
 }
 @media (max-width: 960px) {
+  /* Two columns leave an odd last card alone in its row: centre it at the same width as its siblings. */
+  .grid > :last-child:nth-child(odd),
+  .steps > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: calc(50% - 9px); }
   .story, .story.flip { grid-template-columns: minmax(0, 1fr); }
   .story.flip .story-copy { order: 0; }
   .grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -420,6 +424,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
   .top .btn-primary { padding-left: 12px; padding-right: 12px; }
   body { font-size: 16px; }
   .grid, .steps { grid-template-columns: minmax(0, 1fr); }
+  .grid > :last-child:nth-child(odd), .steps > :last-child:nth-child(odd) { max-width: none; }
   .hero .actions .btn, .cta .actions .btn { width: 100%; }
   .tabs { width: 100%; }
   .tabs button { flex: 1 1 auto; padding: 11px 10px; font-size: 0.88rem; }
