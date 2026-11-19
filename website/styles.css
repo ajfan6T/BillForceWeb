@@ -74,7 +74,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.08; letter-spacing: -0.
 h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
 h3 { font-size: 1.25rem; letter-spacing: -0.01em; font-weight: 700; }
 p { margin: 0 0 14px; }
-.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
+.wrap { width: 100%; max-width: 1520px; margin: 0 auto; padding-inline: clamp(16px, 3.5vw, 56px); }
 .muted { color: var(--text-2); }
 .icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .skip { position: absolute; left: -9999px; }
@@ -158,7 +158,7 @@ kbd {
     radial-gradient(700px 420px at 8% 30%, rgba(245, 158, 11, 0.16), transparent 70%),
     radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px) 0 0 / 26px 26px;
 }
-.hero-copy { max-width: 880px; margin: 0 auto; text-align: center; }
+.hero-copy { max-width: 1000px; margin: 0 auto; text-align: center; }
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -187,12 +187,12 @@ kbd {
   transform: skew(-12deg) rotate(-1deg);
   opacity: 0.9;
 }
-.hero .lead { font-size: clamp(1.08rem, 1.7vw, 1.28rem); color: var(--ink-text-2); max-width: 680px; margin: 0 auto 30px; }
+.hero .lead { font-size: clamp(1.08rem, 1.7vw, 1.28rem); color: var(--ink-text-2); max-width: 780px; margin: 0 auto 30px; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .release { margin: 16px 0 0; font-size: 0.92rem; color: var(--ink-text-2); }
 .release a { color: #93b4ff; }
 
-.stage { position: relative; margin: clamp(44px, 6vw, 72px) auto 0; max-width: 1180px; padding: 0 clamp(0px, 3vw, 40px); }
+.stage { position: relative; margin: clamp(44px, 6vw, 72px) auto 0; max-width: 1340px; padding: 0 clamp(0px, 3vw, 40px); }
 .stage .window { transform: perspective(2400px) rotateX(9deg); transform-origin: 50% 100%; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); margin-bottom: -2px; }
 .stage:hover .window { transform: perspective(2400px) rotateX(2deg); }
 .stage .paper {
@@ -268,7 +268,7 @@ kbd {
 section { padding: clamp(72px, 9vw, 120px) 0; }
 .alt { background: var(--bg-soft); }
 .kicker { display: inline-block; font: 700 0.8rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand); margin-bottom: 14px; }
-.section-head { max-width: 760px; margin-bottom: 44px; }
+.section-head { max-width: 880px; margin-bottom: 44px; }
 .section-head.center { margin-inline: auto; text-align: center; }
 .section-head p { font-size: 1.1rem; color: var(--text-2); }
 
