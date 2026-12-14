@@ -139,7 +139,7 @@ For several computers sharing the same live data, run the server edition (above)
 **https://billforce.in/** is the BILLFORCE website: what the app does, how to install it and the **Download for Windows** button. Short download link: **https://billforce.in/download/**.
 
 - Source: `website/` (plain HTML, CSS and a small `site.js`, no framework). `npm run build:website` → `dist-website/` (fills in the shared parts, the version and the logo).
-- Pages: the home page, landing pages for search (`free-gst-billing-software/`, `restaurant-billing-software/`, `meal-subscription-software/`, `gst-invoice-generator/`), the install guide (`install/`) and the privacy policy. New pages go in `sitemap.xml`.
+- Pages: the home page, landing pages for search (`free-gst-billing-software/`, `restaurant-billing-software/`, `subscription-management-software/`, `gst-invoice-generator/`), the install guide (`install/`) and the privacy policy. New pages go in `sitemap.xml`.
 - `website/_partials/`: the header, footer, `<head>` tags, icons and closing call to action shared by every page. A page includes one with `<!-- @include header -->`; `{{ROOT}}` in them becomes the relative path to the site root.
 - `website/screens/`: screenshots of BILLFORCE running demo businesses (sample data), as WebP. `website/fonts/`: the Inter font, self-hosted (SIL Open Font License, `Inter-OFL.txt`), with a tiny file for the ₹ sign, so the site loads nothing from other servers.
 - This repository can be private: the website and the downloads are published to the **public** repository [ajfan6T/billforce-releases](https://github.com/ajfan6T/billforce-releases), which holds no source code.
