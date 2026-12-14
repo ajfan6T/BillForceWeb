@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { Ban, Copy, MessageCircle, Pencil, Printer, RotateCcw, Undo2 } from 'lucide-react';
+import { Ban, Copy, FileText, MessageCircle, Pencil, Printer, RotateCcw, Undo2 } from 'lucide-react';
 import { call, type ApiOutput } from '../../api';
 import { useQuery } from '../../hooks';
 import { useAuth } from '../../auth';
@@ -134,6 +134,9 @@ function BillView({ bill, reload, tab, setTab }: { bill: Bill; reload: () => Pro
                 WhatsApp
               </Button>
             )}
+            <Button icon={<FileText size={16} />} onClick={() => navigate(`/sales/bills/${bill.id}/invoice`)} title="This bill as an A4 invoice: PDF, PNG or print">
+              A4 invoice
+            </Button>
             {active && can('billing.edit') && (
               <Button
                 icon={<Pencil size={16} />}
@@ -220,6 +223,7 @@ function BillView({ bill, reload, tab, setTab }: { bill: Bill; reload: () => Pro
                   bill.gst.mode === 'regular' ? ['GST', `Tax invoice${bill.gst.inclusive ? ' (rates include GST)' : ''}`] : bill.gst.mode === 'composition' ? ['GST', 'Bill of supply (composition)'] : null,
                   bill.gst.customerGstin ? ['Customer GSTIN', bill.gst.customerGstin] : null,
                   bill.gst.mode === 'regular' && bill.gst.placeOfSupply ? ['Place of supply', stateLabel(bill.gst.placeOfSupply)] : null,
+                  bill.orderType ? ['Order', bill.orderType === 'parcel' ? <Badge key="o" tone="amber">Parcel</Badge> : 'Dine-in'] : null,
                   bill.remarks ? ['Remarks', bill.remarks] : null,
                   bill.updatedAt ? ['Last edited', `${formatDateTime(bill.updatedAt)} by ${bill.updatedByName ?? 'unknown'}`] : null,
                 ]}

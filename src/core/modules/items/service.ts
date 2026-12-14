@@ -22,6 +22,11 @@ export interface ItemRow {
   reorder_level: number | null;
   sellable: number;
   menu: number;
+  prep?: number;
+  yield_qty?: number | null;
+  packaging?: number;
+  stock_item_id?: number | null;
+  stock_factor?: number | null;
   is_active: number;
   use_count: number;
   last_used_at: string | null;
@@ -51,6 +56,16 @@ export interface Item {
   sellable: boolean;
   /** A dish on the restaurant menu (it may have a recipe). */
   menu: boolean;
+  /** A sub-recipe (marinade, dressing ...): a recipe used inside dishes, not sold or stocked itself. */
+  prep: boolean;
+  /** Sub-recipes: how much one batch of the recipe makes, in the item's unit. */
+  yieldQty: number | null;
+  /** Packaging material (container, carry bag ...), kept in stock. */
+  packaging: boolean;
+  /** A brand / pack bought under its own name that is stock of this common ingredient. */
+  stockItemId: number | null;
+  /** 1 unit of this item = stockFactor units of the common ingredient. */
+  stockFactor: number | null;
   isActive: boolean;
   useCount: number;
   lastUsedAt: string | null;
@@ -71,6 +86,11 @@ export function toItem(r: ItemRow, stock: number | null = null): Item {
     stock,
     sellable: r.sellable !== 0,
     menu: !!r.menu,
+    prep: !!r.prep,
+    yieldQty: r.yield_qty ?? null,
+    packaging: !!r.packaging,
+    stockItemId: r.stock_item_id ?? null,
+    stockFactor: r.stock_factor ?? null,
     isActive: !!r.is_active,
     useCount: r.use_count,
     lastUsedAt: r.last_used_at,
@@ -317,7 +337,10 @@ export function removeItem(ctx: Ctx, id: number): { deleted: boolean } {
     ctx.db.value<number>('SELECT COUNT(*) FROM recipe_items WHERE ingredient_id = ?', [id], 0) +
     ctx.db.value<number>('SELECT COUNT(*) FROM quotation_items WHERE item_id = ?', [id], 0) +
     ctx.db.value<number>('SELECT COUNT(*) FROM purchase_order_items WHERE item_id = ?', [id], 0) +
-    ctx.db.value<number>('SELECT COUNT(*) FROM purchase_return_items WHERE item_id = ?', [id], 0);
+    ctx.db.value<number>('SELECT COUNT(*) FROM purchase_return_items WHERE item_id = ?', [id], 0) +
+    ctx.db.value<number>('SELECT COUNT(*) FROM dish_packaging WHERE item_id = ?', [id], 0) +
+    ctx.db.value<number>('SELECT COUNT(*) FROM sub_plan_menu WHERE item_id = ?', [id], 0) +
+    ctx.db.value<number>('SELECT COUNT(*) FROM sub_meal_items WHERE item_id = ?', [id], 0);
   if (used) {
     setItemActive(ctx, id, false);
     return { deleted: false };

@@ -1,0 +1,373 @@
+.text-red {
+  color: var(--danger);
+}
+.text-amber {
+  color: var(--warning);
+}
+.icon-btn.success {
+  color: var(--success);
+}
+.icon-btn.success:hover {
+  background: var(--success-soft);
+}
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.sb-plan-cell {
+  display: block;
+  max-width: 340px;
+}
+
+/* Plan editor */
+.sb-form-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.sb-weekdays {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.sb-day {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sb-day.off {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+  text-decoration: line-through;
+}
+.sb-meals {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.sb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  font-weight: 600;
+}
+.sb-chip button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  padding: 0;
+}
+.sb-meal-add {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.sb-meal-add .input {
+  width: 170px;
+}
+.sb-plan-tools {
+  margin-bottom: 10px;
+}
+.sb-planner {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+.sb-planner-row {
+  display: grid;
+  grid-template-columns: 120px repeat(var(--meals), minmax(190px, 1fr)) 72px;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  align-items: start;
+  min-width: calc(200px + var(--meals) * 200px);
+}
+.sb-planner-row:nth-child(even) {
+  background: var(--surface-2);
+}
+.sb-planner-head {
+  border-top: 0;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  background: var(--surface-3) !important;
+}
+.sb-slot {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 600;
+  padding-top: 6px;
+}
+.sb-cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  min-height: 34px;
+}
+.sb-dish {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 2px 4px;
+  font-size: 13px;
+  max-width: 100%;
+}
+.sb-dish-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-dish-qty,
+.sb-dish-x {
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 1px 3px;
+  font: inherit;
+  font-size: 12px;
+  display: inline-flex;
+}
+.sb-dish-qty {
+  font-weight: 700;
+  color: var(--primary-text);
+}
+.sb-dish-x:hover {
+  color: var(--danger);
+}
+.sb-add-dish {
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--text-2);
+  border-radius: var(--radius-sm);
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 13px;
+  max-width: 120px;
+  cursor: pointer;
+}
+.sb-cell.empty .sb-add-dish {
+  max-width: none;
+  width: 100%;
+}
+.sb-row-tools {
+  display: flex;
+  gap: 2px;
+  justify-content: flex-end;
+}
+
+/* List */
+.sb-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sb-bar {
+  width: 70px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+  display: inline-block;
+}
+.sb-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--success);
+}
+
+/* Sell */
+.sb-plan-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.sb-plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 12px;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+.sb-plan-card.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: var(--focus);
+}
+.sb-plan-cat {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--purple);
+  font-weight: 700;
+}
+.sb-plan-price {
+  font-size: 18px;
+  font-weight: 700;
+}
+.sb-readonly {
+  padding: 9px 0;
+  color: var(--text-2);
+}
+
+/* Detail */
+.sb-days {
+  display: flex;
+  flex-direction: column;
+}
+.sb-day-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.sb-day-row:first-child {
+  border-top: 0;
+}
+.sb-day-row.today .sb-day-date b {
+  color: var(--primary-text);
+}
+.sb-day-date {
+  display: flex;
+  flex-direction: column;
+}
+.sb-day-meals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.sb-meal {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sb-meal-served {
+  background: var(--success-soft);
+  border-color: transparent;
+}
+.sb-meal-skipped {
+  background: var(--warning-soft);
+  border-color: transparent;
+}
+.sb-meal-cancelled {
+  opacity: 0.55;
+}
+.sb-meal-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sb-meal-items {
+  font-size: 13px;
+}
+.sb-meal-actions {
+  display: flex;
+  gap: 2px;
+  justify-content: flex-end;
+  margin-top: -2px;
+}
+.sb-edit-line {
+  display: grid;
+  grid-template-columns: 1fr 100px 36px;
+  gap: 8px;
+  align-items: center;
+}
+.sb-pay-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sb-pay-table td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.sb-pay-table td.r {
+  text-align: right;
+}
+
+/* Day sheet */
+.sb-day-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sb-day-table th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-2);
+  padding: 10px 12px;
+  background: var(--surface-2);
+}
+.sb-day-table td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+.sb-day-table td.r {
+  text-align: right;
+}
+.sb-day-table tr.done td {
+  color: var(--text-3);
+}
+.sb-cook + .sb-cook {
+  margin-top: 12px;
+}
+.sb-cook ul {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+}
+.sb-cook li {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+@media (max-width: 760px) {
+  .sb-form-row {
+    grid-template-columns: 1fr;
+  }
+  .sb-day-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .sb-day-table th:nth-child(4),
+  .sb-day-table td:nth-child(4) {
+    display: none;
+  }
+}

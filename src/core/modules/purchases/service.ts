@@ -37,7 +37,7 @@ import { getSupplierRow } from '../suppliers/service';
 import { gstConfig, placeOfSupply, useGstAccounts } from '../gst/common';
 import { gstinState, hsnProblem, isGstRate, type GstMode } from '../../../shared/gst';
 import { shareDiscount } from '../../../shared/billing';
-import { removeDocumentMoves, trackedItems, writeDocumentMoves } from '../stock/service';
+import { removeDocumentMoves, stockItemIds, trackedItems, writeDocumentMoves } from '../stock/service';
 import { stockEnabled } from '../stock/valuation';
 import { activeReturnsOf } from '../purchaseReturns/service';
 
@@ -692,11 +692,13 @@ function writePurchaseStock(ctx: Ctx, id: number, v: NormalizedPurchase, before?
  */
 function assertStockAccount(ctx: Ctx, v: NormalizedPurchase): void {
   if (v.account.group_code === 'purchases' || v.account.group_code === 'direct_expenses') return;
+  // A brand or pack mapped to an ingredient is stock of that ingredient.
+  const target = (id: number | null) => (id ? stockItemIds(ctx, [id])[0] : null);
   const tracked = trackedItems(
     ctx,
-    v.items.map((it) => it.itemId),
+    v.items.map((it) => target(it.itemId)),
   );
-  const line = v.items.find((it) => it.itemId && tracked.has(it.itemId));
+  const line = v.items.find((it) => it.itemId && tracked.has(target(it.itemId)!));
   if (line) {
     throw fail.validation(
       `${line.description} is a stock item, so it must be bought into "Purchases" (or a direct expense), not "${v.account.name}". Choose Purchases, or clear the stock item on that line.`,

@@ -94,6 +94,12 @@ export const ACTIVITY_LABELS: Record<string, string> = {
   'stock.adjust_cancel': 'Cancelled stock adjustment',
   'menu.recipe': 'Changed a recipe',
   'menu.add': 'Put items on the menu',
+  'sub_plan.create': 'Added subscription plan',
+  'sub_plan.update': 'Changed subscription plan',
+  'subscription.create': 'Sold subscription',
+  'subscription.payment': 'Received subscription payment',
+  'subscription.meal': 'Updated subscription meals',
+  'subscription.cancel': 'Cancelled subscription',
   'capital.add': 'Capital introduced',
   'drawings.add': 'Recorded drawings',
   'partner.create': 'Added partner',
@@ -196,7 +202,7 @@ export interface ActivityModule {
 
 /** Groups for the "What" filter of the activity log. */
 export const ACTIVITY_MODULES: ActivityModule[] = [
-  { key: 'sales', label: 'Bills, quotations, returns, items & stock', prefixes: ['bill.', 'quotation.', 'return.', 'credit_note.', 'item.', 'stock.', 'menu.'] },
+  { key: 'sales', label: 'Bills, quotations, returns, subscriptions, items & stock', prefixes: ['bill.', 'quotation.', 'return.', 'credit_note.', 'item.', 'stock.', 'menu.', 'sub_plan.', 'subscription.'] },
   { key: 'customers', label: 'Customers & payments received', prefixes: ['customer.', 'receipt.'] },
   { key: 'purchases', label: 'Suppliers & purchases', prefixes: ['supplier.', 'purchase.', 'purchase_order.', 'purchase_return.', 'supplier_payment.'] },
   { key: 'accounts', label: 'Accounts & expenses', prefixes: ['expense.', 'journal.', 'capital.', 'drawings.', 'partner.', 'transfer.', 'loan.', 'account.', 'year.', 'gst.'] },

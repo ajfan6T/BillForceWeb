@@ -16,7 +16,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-function canvasBlob(canvas: HTMLCanvasElement, type: string, quality?: number): Promise<Blob> {
+export function canvasBlob(canvas: HTMLCanvasElement, type: string, quality?: number): Promise<Blob> {
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('The picture of the bill could not be made.'))), type, quality),
   );
@@ -51,6 +51,13 @@ async function layOut(html: string, paperWidthMm: number): Promise<{ xhtml: stri
  * Throws when this browser cannot draw it (e.g. some versions of Safari).
  */
 export async function receiptPictures(html: string, paperWidthMm: number, scale = 3): Promise<{ jpg: Blob; png: Blob }> {
+  const canvas = await htmlCanvas(html, paperWidthMm, scale);
+  const [jpg, png] = await Promise.all([canvasBlob(canvas, 'image/jpeg', 0.92), canvasBlob(canvas, 'image/png')]);
+  return { jpg, png };
+}
+
+/** A self-contained HTML document drawn on a canvas at `paperWidthMm` wide, `scale` times its size on screen. */
+export async function htmlCanvas(html: string, paperWidthMm: number, scale: number): Promise<HTMLCanvasElement> {
   const { xhtml, width, height } = await layOut(html, paperWidthMm);
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">` +
@@ -64,8 +71,7 @@ export async function receiptPictures(html: string, paperWidthMm: number, scale 
   g.fillStyle = '#ffffff';
   g.fillRect(0, 0, canvas.width, canvas.height);
   g.drawImage(img, 0, 0, canvas.width, canvas.height);
-  const [jpg, png] = await Promise.all([canvasBlob(canvas, 'image/jpeg', 0.92), canvasBlob(canvas, 'image/png')]);
-  return { jpg, png };
+  return canvas;
 }
 
 /** Put a picture on the clipboard, ready to paste (Ctrl+V) in a WhatsApp chat. False when not allowed here. */

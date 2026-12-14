@@ -128,6 +128,22 @@ export interface BackupSettings {
   lastBackupPath: string | null;
 }
 
+/** The A4 invoice (Bills → A4 invoice): what it adds to the business details. */
+export interface InvoiceSettings {
+  /** Bank account printed for payment by bank transfer ('' = no bank details). */
+  bankName: string;
+  accountName: string;
+  accountNumber: string;
+  ifsc: string;
+  branch: string;
+  /** Print the UPI QR code (Settings > Business, UPI ID) for the balance due. */
+  showUpiQr: boolean;
+  /** Terms and conditions printed at the bottom. */
+  terms: string;
+  /** Words under the signature line, e.g. "Authorised Signatory". */
+  signatory: string;
+}
+
 export interface SecuritySettings {
   /** Lock the screen after this many idle minutes. 0 = never. */
   autoLockMinutes: number;
@@ -162,6 +178,7 @@ export interface AppSettings {
   stock: StockSettings;
   menu: MenuSettings;
   receipt: ReceiptSettings;
+  invoice: InvoiceSettings;
   billing: BillingSettings;
   accounts: AccountSettings;
   backup: BackupSettings;
@@ -190,6 +207,7 @@ export function defaultSettings(today: string): AppSettings {
       upiQr: 'never',
       markDuplicate: true,
     },
+    invoice: { bankName: '', accountName: '', accountNumber: '', ifsc: '', branch: '', showUpiQr: true, terms: 'Goods once sold will not be taken back.', signatory: 'Authorised Signatory' },
     billing: {
       roundOff: true,
       defaultPaymentMode: 'cash',

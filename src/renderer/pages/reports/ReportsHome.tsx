@@ -16,6 +16,7 @@ import {
   Wallet,
   Waves,
   type LucideIcon,
+  Package,
 } from 'lucide-react';
 import { Page, PageHeader } from '../../components/ui';
 import { useAuth, useFeatures, type Features } from '../../auth';
@@ -74,6 +75,7 @@ const GROUPS: ReportGroup[] = [
     description: 'What your dishes cost to make.',
     cards: [
       { to: '/reports/menu-costing', title: 'Menu costing', description: 'Recipe cost, margin and food cost % of every dish, from what you paid for the ingredients.', icon: ChefHat, perm: ['stock.manage', 'purchases.manage', 'suppliers.view', 'reports.financial'], feature: (f) => f.menu },
+      { to: '/reports/packaging', title: 'Packaging used', description: 'Containers, carry bags and other packaging used by bills, dine-in and parcel separately, with their cost.', icon: Package, perm: ['stock.manage', 'reports.financial'], feature: (f) => f.menu && f.stock },
     ],
   },
   {

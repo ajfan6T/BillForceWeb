@@ -52,3 +52,60 @@
 td > span.mn-dish-cell > .sl-cell-sub {
   white-space: normal;
 }
+.mn-pack-grid {
+  display: grid;
+  grid-template-columns: minmax(160px, 1.4fr) 90px minmax(130px, 1fr) 70px 36px;
+  gap: 8px;
+  align-items: center;
+}
+.mn-pack-grid .r {
+  text-align: right;
+}
+.mn-variants {
+  width: 100%;
+  border-collapse: collapse;
+}
+.mn-variants td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.mn-variants td.r {
+  text-align: right;
+}
+.mn-variant-form {
+  display: grid;
+  grid-template-columns: minmax(160px, 1.6fr) 110px minmax(120px, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+.mn-order-pack {
+  margin-top: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mn-badge-prep {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-3, rgba(127, 127, 127, 0.15));
+  color: var(--text-2);
+}
+@media (max-width: 640px) {
+  .mn-pack-grid {
+    grid-template-columns: 1fr 80px 36px;
+  }
+  .mn-pack-grid > :nth-child(3) {
+    grid-column: 1 / 3;
+  }
+  .mn-pack-grid > :nth-child(4) {
+    display: none;
+  }
+  .mn-variant-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mn-variant-form > :first-child {
+    grid-column: 1 / -1;
+  }
+}

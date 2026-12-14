@@ -50,6 +50,7 @@ export interface ActivityDetail extends ActivityItem {
 
 const LINKABLE = new Set<string>([
   'bill',
+  'subscription',
   'quotation',
   'purchase_order',
   'purchase_return',

@@ -33,7 +33,7 @@ import { formatDate } from '../../../shared/dates';
 import { itemStocks, revalueStock, roundStockQty, stockEnabled, stockOnHand, type ItemStock } from './valuation';
 
 export type MoveKind = 'opening' | 'purchase' | 'sale' | 'sale_return' | 'adjustment';
-export type MoveSource = 'opening' | 'bill' | 'credit_note' | 'purchase' | 'purchase_return' | 'adjustment';
+export type MoveSource = 'opening' | 'bill' | 'credit_note' | 'purchase' | 'purchase_return' | 'adjustment' | 'sub_meal';
 
 export interface MoveInput {
   itemId: number;
@@ -44,6 +44,41 @@ export interface MoveInput {
   value?: number | null;
   line?: number | null;
   note?: string | null;
+  /** Set by mapStockMoves: the purchase item this movement came from. */
+  mappedFrom?: string;
+}
+
+/**
+ * Ingredient mapping: an item bought under its own name (a brand or pack size, items.stock_item_id) is stock
+ * of a common ingredient. Its movements go to that ingredient, 1 unit = stock_factor units of it (the value
+ * of goods bought stays the same, so the ingredient's average cost is right).
+ */
+export function mapStockMoves(ctx: Ctx, moves: MoveInput[]): MoveInput[] {
+  const ids = [...new Set(moves.map((m) => m.itemId))];
+  if (!ids.length) return moves;
+  const mapped = new Map(
+    ctx.db
+      .all<{ id: number; stock_item_id: number; stock_factor: number | null; name: string }>(
+        `SELECT id, stock_item_id, stock_factor, name FROM items WHERE stock_item_id IS NOT NULL AND id IN (${ids.map(Number).join(',')})`,
+      )
+      .map((r) => [r.id, r]),
+  );
+  if (!mapped.size) return moves;
+  return moves.map((m) => {
+    const t = mapped.get(m.itemId);
+    if (!t) return m;
+    const factor = t.stock_factor && t.stock_factor > 0 ? t.stock_factor : 1;
+    return { ...m, itemId: t.stock_item_id, qty: roundStockQty(m.qty * factor), note: m.note ?? null, mappedFrom: t.name };
+  });
+}
+
+/** The ids stock would really move for (mapped purchase items are their common ingredient). */
+export function stockItemIds(ctx: Ctx, ids: Array<number | null | undefined>): number[] {
+  const list = ids.filter((x): x is number => !!x);
+  return mapStockMoves(
+    ctx,
+    list.map((itemId) => ({ itemId, qty: 1, kind: 'adjustment' as const })),
+  ).map((m) => m.itemId);
 }
 
 /** Items (of these ids) whose stock is tracked. */
@@ -68,9 +103,10 @@ export function writeDocumentMoves(
   moves: MoveInput[],
   opts: { before?: Iterable<number>; allItems?: boolean } = {},
 ): void {
+  moves = mapStockMoves(ctx, moves);
   const old = oldMoves(ctx, sourceType, sourceId);
   const moved = new Set(old.map((o) => o.item_id));
-  const before = new Set(opts.before ?? []);
+  const before = new Set(stockItemIds(ctx, [...(opts.before ?? [])]));
   // The rewritten movements take the ids of the old ones, so an edited document keeps its place among
   // the day's movements (the moving average depends on the order).
   const freeIds = moveIds(ctx, sourceType, sourceId);
@@ -154,7 +190,11 @@ export function shortStockWarnings(
   exclude?: { sourceType: MoveSource; sourceId: number } | null,
 ): string[] {
   const need = new Map<number, number>();
-  for (const o of out) if (o.itemId && o.qty > 0) need.set(o.itemId, (need.get(o.itemId) ?? 0) + o.qty);
+  const mappedOut = mapStockMoves(
+    ctx,
+    out.flatMap((o) => (o.itemId ? [{ itemId: o.itemId, qty: o.qty, kind: 'sale' as const }] : [])),
+  );
+  for (const o of mappedOut) if (o.qty > 0) need.set(o.itemId, (need.get(o.itemId) ?? 0) + o.qty);
   const tracked = trackedItems(ctx, [...need.keys()]);
   if (!tracked.size) return [];
   const onHand = stockOnHand(ctx, [...tracked], exclude);

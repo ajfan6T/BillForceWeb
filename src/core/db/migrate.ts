@@ -3,10 +3,11 @@ import { SCHEMA_V1 } from './schema';
 import { GST_COLUMNS, GST_INDEXES } from './schema/gst';
 import { STOCK_COLUMNS, STOCK_RUNNING_COLUMNS, STOCK_SCHEMA } from './schema/stock';
 import { revalueAllStock } from '../modules/stock/running';
-import { MENU_COLUMNS, MENU_SCHEMA } from './schema/menu';
+import { MENU_COLUMNS, MENU_SCHEMA, RESTAURANT_COLUMNS, RESTAURANT_SCHEMA } from './schema/menu';
 import { DOCUMENTS_SCHEMA } from './schema/documents';
 import { PARTNER_COLUMNS, PARTNERS_SCHEMA } from './schema/partners';
 import { BILL_SHARE_COLUMNS, BILL_SHARE_INDEXES } from './schema/sales';
+import { SUBSCRIPTION_COLUMNS, SUBSCRIPTION_INDEXES, SUBSCRIPTIONS_SCHEMA } from './schema/subscriptions';
 
 export interface Migration {
   version: number;
@@ -42,6 +43,15 @@ export const MIGRATIONS: Migration[] = [
     },
   },
   { version: 9, name: 'bill links', up: (db) => addColumns(db, BILL_SHARE_COLUMNS, BILL_SHARE_INDEXES) },
+  { version: 10, name: 'sub-recipes, ingredient mapping, packaging, dine-in / parcel', up: (db) => addColumns(db, RESTAURANT_COLUMNS, RESTAURANT_SCHEMA) },
+  {
+    version: 11,
+    name: 'subscriptions',
+    up: (db) => {
+      db.exec(SUBSCRIPTIONS_SCHEMA);
+      addColumns(db, SUBSCRIPTION_COLUMNS, SUBSCRIPTION_INDEXES);
+    },
+  },
 ];
 
 /** Add columns that are not there yet (so a half-applied or repeated migration is harmless), then indexes. */

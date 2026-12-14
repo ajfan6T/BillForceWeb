@@ -17,17 +17,19 @@ import { LivePreview, ReceiptTab } from './ReceiptTab';
 import { LogoField } from './LogoField';
 import { GstTab } from './GstTab';
 import { StockTab } from './StockTab';
+import { InvoiceTab } from './InvoiceTab';
 import { BoxField, SaveBar, SwitchRow, formatBytes } from './common';
 import { ThemeSettingsCards } from '../../theme';
 import './admin.css';
 
-type TabKey = 'business' | 'theme' | 'gst' | 'stock' | 'receipt' | 'billing' | 'security' | 'backup' | 'about';
+type TabKey = 'business' | 'theme' | 'gst' | 'stock' | 'receipt' | 'invoice' | 'billing' | 'security' | 'backup' | 'about';
 const TABS: Array<{ key: TabKey; label: string }> = [
   { key: 'business', label: 'Business' },
   { key: 'theme', label: 'Color theme' },
   { key: 'gst', label: 'GST' },
   { key: 'stock', label: 'Stock & menu' },
   { key: 'receipt', label: 'Receipt & printer' },
+  { key: 'invoice', label: 'A4 invoice' },
   { key: 'billing', label: 'Billing' },
   { key: 'security', label: 'Security' },
   { key: 'backup', label: 'Backup & recovery' },
@@ -731,6 +733,8 @@ export function SettingsPage() {
         <StockTab settings={q.data} onSaved={saved('stock')} onMenuSaved={saved('menu')} onDirty={onDirty} />
       ) : tab === 'receipt' ? (
         <ReceiptTab settings={q.data} onSaved={saved('receipt')} onDirty={onDirty} />
+      ) : tab === 'invoice' ? (
+        <InvoiceTab settings={q.data} onSaved={saved('invoice')} onDirty={onDirty} />
       ) : tab === 'billing' ? (
         <BillingTab settings={q.data} onSaved={saved('billing')} onDirty={onDirty} />
       ) : tab === 'security' ? (
