@@ -53,6 +53,8 @@ export const NAV: NavGroup[] = [
       { label: 'Ingredients', to: '/menu/ingredients', perm: ['items.manage', 'stock.manage'], feature: (f) => f.menu },
       { label: 'Sub-recipes', to: '/menu/sub-recipes', perm: ['items.manage', 'stock.manage'], feature: (f) => f.menu },
       { label: 'Packaging', to: '/menu/packaging', perm: ['items.manage', 'stock.manage'], feature: (f) => f.menu },
+      { label: 'Subscriptions', to: '/subscriptions', perm: ['billing.create', 'billing.view'], feature: (f) => f.menu },
+      { label: 'Subscription menu', to: '/subscriptions/plans', perm: ['billing.create', 'billing.view', 'items.manage'], feature: (f) => f.menu },
     ],
   },
   {

@@ -27,7 +27,7 @@ export type ResetKeep = (typeof RESET_KEEPS)[number];
 /** Always kept, in an order that respects foreign keys. */
 const SETUP_TABLES = ['settings', 'users', 'role_permissions', 'account_groups', 'accounts', 'partners', 'backup_history'];
 /** Kept with "keep my lists". Opening balances are accounts entries, so they start again at zero. */
-const LIST_TABLES = ['items', 'recipe_items', 'customers', 'suppliers', 'employees'];
+const LIST_TABLES = ['items', 'recipe_items', 'dish_packaging', 'order_packaging', 'sub_plans', 'sub_plan_menu', 'customers', 'suppliers', 'employees'];
 const OPENING_ENTRY_TABLES = new Set(['customers', 'suppliers', 'employees']);
 
 function columns(db: Db, table: string): string[] {

@@ -19,7 +19,8 @@ export type LinkKind =
   | 'stock_item'
   | 'quotation'
   | 'purchase_order'
-  | 'purchase_return';
+  | 'purchase_return'
+  | 'subscription';
 
 export interface DocLink {
   kind: LinkKind;

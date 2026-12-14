@@ -24,6 +24,7 @@ import { quotationsRoutes } from '../modules/quotations/routes';
 import { purchaseOrdersRoutes } from '../modules/purchaseOrders/routes';
 import { purchaseReturnsRoutes } from '../modules/purchaseReturns/routes';
 import { partnersRoutes } from '../modules/partners/routes';
+import { subscriptionsRoutes } from '../modules/subscriptions/routes';
 import { supabaseRoutes } from './supabaseRoutes';
 import type { RouteInput, RouteOutput } from './router';
 
@@ -50,6 +51,7 @@ export const routes = {
   ...purchaseOrdersRoutes,
   ...purchaseReturnsRoutes,
   ...partnersRoutes,
+  ...subscriptionsRoutes,
   ...supabaseRoutes,
 };
 

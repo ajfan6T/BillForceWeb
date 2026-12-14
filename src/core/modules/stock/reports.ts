@@ -95,7 +95,7 @@ const KIND_LABEL: Record<string, string> = {
 };
 
 /** Movements whose source decides the words better than their kind (goods sent back to a supplier). */
-const SOURCE_LABEL: Record<string, string> = { purchase_return: 'Purchase return' };
+const SOURCE_LABEL: Record<string, string> = { purchase_return: 'Purchase return', sub_meal: 'Subscription meal' };
 
 export interface ItemStockLedger {
   report: ReportData;
@@ -116,7 +116,7 @@ export function itemStockLedger(ctx: Ctx, input: { itemId: number; from: string;
   const opening = roundStockQty(
     ctx.db.value<number>("SELECT COALESCE(SUM(qty), 0) FROM stock_moves WHERE item_id = ? AND (kind = 'opening' OR date < ?)", [it.id, input.from], 0),
   );
-  const moves = ctx.db.all<{ id: number; date: string; qty: number; kind: string; value: number | null; source_type: string; source_id: number | null; note: string | null; doc_no: string | null }>(
+  const moves = ctx.db.all<{ id: number; date: string; qty: number; kind: string; value: number | null; source_type: string; source_id: number | null; note: string | null; doc_no: string | null; link_id: number | null }>(
     `SELECT m.id, m.date, m.qty, m.kind, m.value, m.source_type, m.source_id, m.note,
             CASE m.source_type
               WHEN 'bill' THEN (SELECT bill_no FROM bills WHERE id = m.source_id)
@@ -124,7 +124,9 @@ export function itemStockLedger(ctx: Ctx, input: { itemId: number; from: string;
               WHEN 'purchase' THEN (SELECT purchase_no FROM purchases WHERE id = m.source_id)
               WHEN 'purchase_return' THEN (SELECT return_no FROM purchase_returns WHERE id = m.source_id)
               WHEN 'adjustment' THEN (SELECT adj_no FROM stock_adjustments WHERE id = m.source_id)
-            END AS doc_no
+              WHEN 'sub_meal' THEN (SELECT s.sub_no FROM sub_meals sm JOIN subscriptions s ON s.id = sm.subscription_id WHERE sm.id = m.source_id)
+            END AS doc_no,
+            CASE m.source_type WHEN 'sub_meal' THEN (SELECT subscription_id FROM sub_meals WHERE id = m.source_id) ELSE m.source_id END AS link_id
        FROM stock_moves m WHERE m.item_id = ? AND m.kind <> 'opening' AND m.date BETWEEN ? AND ? ORDER BY m.date, m.id`,
     [it.id, input.from, input.to],
   );
@@ -144,7 +146,9 @@ export function itemStockLedger(ctx: Ctx, input: { itemId: number; from: string;
         out: m.qty < 0 ? -m.qty : null,
         balance: bal,
       },
-      ...(m.source_id && m.source_type !== 'opening' ? { link: { kind: m.source_type === 'adjustment' ? 'stock_adjustment' : m.source_type, id: m.source_id } } : {}),
+      ...(m.link_id && m.source_type !== 'opening'
+        ? { link: { kind: m.source_type === 'adjustment' ? 'stock_adjustment' : m.source_type === 'sub_meal' ? 'subscription' : m.source_type, id: m.link_id } }
+        : {}),
     });
   }
   rows.push({ cells: { date: input.to, particulars: 'Closing stock', in: roundStockQty(totalIn), out: roundStockQty(totalOut), balance: bal }, style: 'total' });

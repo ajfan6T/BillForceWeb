@@ -761,7 +761,8 @@ function prepareBill(ctx: Ctx, input: BillInput, existing: BillRow | null): Prep
     payments,
     remarks: clean(input.remarks),
     // Dine-in / parcel matters only for restaurant bills (menu on).
-    orderType: menuEnabled(ctx) ? (input.orderType ?? 'dine_in') : null,
+    // null: not a restaurant order (a subscription bill); left out: dine-in.
+    orderType: menuEnabled(ctx) && input.orderType !== null ? (input.orderType ?? 'dine_in') : null,
     warnings,
     rateChanges,
     oneTimeLines,
@@ -1164,9 +1165,16 @@ function assertNoActiveReturns(ctx: Ctx, bill: BillRow, action: 'edit' | 'cancel
   }
 }
 
+/** The bill of a running subscription changes with the subscription only (cancel the subscription instead). */
+function assertNotSubscriptionBill(ctx: Ctx, bill: BillRow, what: string): void {
+  const sub = ctx.db.value<string | null>("SELECT sub_no FROM subscriptions WHERE bill_id = ? AND status = 'active'", [bill.id], null);
+  if (sub) throw fail.validation(`Bill ${bill.bill_no} is the bill of subscription ${sub} and cannot be ${what} here. Open the subscription to cancel it.`);
+}
+
 export function updateBill(ctx: Ctx, id: number, input: BillInput, reason: string | null): BillResult {
   const bill = getBillRow(ctx, id);
   if (bill.status !== 'active') throw fail.validation(`Bill ${bill.bill_no} is cancelled and cannot be edited.`);
+  assertNotSubscriptionBill(ctx, bill, 'edited');
   assertNoActiveReturns(ctx, bill, 'edit');
   const before = billSnapshot(getBill(ctx, id));
   const p = prepareBill(ctx, input, bill);
@@ -1209,6 +1217,7 @@ function rateChangesText(list: PreparedBill['rateChanges']): string {
 export function cancelBill(ctx: Ctx, id: number, reason: string): BillDetail {
   const bill = getBillRow(ctx, id);
   if (bill.status === 'cancelled') throw fail.validation(`Bill ${bill.bill_no} is already cancelled.`);
+  assertNotSubscriptionBill(ctx, bill, 'cancelled');
   const why = reason.trim();
   if (!why) throw fail.validation('Enter the reason for cancelling the bill.', { reason: 'Reason is required' });
   assertNoActiveReturns(ctx, bill, 'cancel');

@@ -575,6 +575,7 @@ export function listIngredients(ctx: Ctx): Ingredient[] {
                 AND (EXISTS (SELECT 1 FROM recipe_items r WHERE r.dish_id = d.id AND r.ingredient_id = i.id)
                   OR EXISTS (SELECT 1 FROM dish_packaging p WHERE p.dish_id = d.id AND p.item_id = i.id))) AS used
        FROM items i WHERE i.menu = 0 AND i.stock_item_id IS NULL
+        AND NOT EXISTS (SELECT 1 FROM sub_plans sp WHERE sp.item_id = i.id)
         AND (i.sellable = 0 OR i.prep = 1 OR i.packaging = 1 OR EXISTS (SELECT 1 FROM recipe_items r WHERE r.ingredient_id = i.id))
       ORDER BY i.name COLLATE NOCASE`,
   );

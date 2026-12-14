@@ -104,6 +104,7 @@ export const SEQUENCE_KEYS = [
   'quotation',
   'purchase_order',
   'debit_note',
+  'subscription',
 ] as const;
 export type SequenceKey = (typeof SEQUENCE_KEYS)[number];
 
@@ -121,6 +122,7 @@ export const DEFAULT_PREFIXES: Record<SequenceKey, string> = {
   quotation: 'QT',
   purchase_order: 'PO',
   debit_note: 'DN',
+  subscription: 'SUB',
 };
 
 export const SEQUENCE_LABELS: Record<SequenceKey, string> = {
@@ -137,6 +139,7 @@ export const SEQUENCE_LABELS: Record<SequenceKey, string> = {
   quotation: 'Quotations / estimates',
   purchase_order: 'Purchase orders',
   debit_note: 'Purchase returns / debit notes',
+  subscription: 'Subscriptions',
 };
 
 export const ATTENDANCE_STATUSES = ['P', 'A', 'H', 'L', 'W'] as const;

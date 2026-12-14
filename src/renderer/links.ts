@@ -83,6 +83,8 @@ function basePath(link: AppLink): string {
       return `/purchases/orders/${link.id}`;
     case 'purchase_return':
       return `/purchases/returns/${link.id}`;
+    case 'subscription':
+      return `/subscriptions/${link.id}`;
     case 'stock_item':
       return `/stock/items/${link.id}`;
     default:
