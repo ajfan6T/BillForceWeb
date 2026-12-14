@@ -34,7 +34,8 @@ An ERP and point of sale (POS) for shops, restaurants and wholesalers: billing, 
 
 ### Stock & menu
 - Stock levels, item ledger, counts & adjustments, opening stock, moving average cost, low-stock alerts.
-- Restaurant menu with recipes and menu costing.
+- Restaurant menu with recipes, sub-recipes (marination, gravy …), ingredient brands and pack sizes mapped to one ingredient, packaging per dish (always / parcel / dine-in) and per order, Dine-in / Parcel billing (`Alt+O`), automatic stock deduction of ingredients, sub-recipes and packaging, menu costing and a packaging-used report.
+- Subscriptions: meal / juice / chicken passes of any length with days off, menus planned meal by meal (same every week, or day by day over the whole pass), sold on a normal bill, with each customer's meals tracked (served, skipped, remaining), payments due and a daily kitchen list.
 
 ### Accounts & GST
 - Double-entry ledger: cash book, bank & UPI book, day book, journals, expenses, capital & drawings, loans, transfers, year-end closing.
