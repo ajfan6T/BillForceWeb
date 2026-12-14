@@ -223,6 +223,7 @@ function BillView({ bill, reload, tab, setTab }: { bill: Bill; reload: () => Pro
                   bill.gst.mode === 'regular' ? ['GST', `Tax invoice${bill.gst.inclusive ? ' (rates include GST)' : ''}`] : bill.gst.mode === 'composition' ? ['GST', 'Bill of supply (composition)'] : null,
                   bill.gst.customerGstin ? ['Customer GSTIN', bill.gst.customerGstin] : null,
                   bill.gst.mode === 'regular' && bill.gst.placeOfSupply ? ['Place of supply', stateLabel(bill.gst.placeOfSupply)] : null,
+                  bill.orderType ? ['Order', bill.orderType === 'parcel' ? <Badge key="o" tone="amber">Parcel</Badge> : 'Dine-in'] : null,
                   bill.remarks ? ['Remarks', bill.remarks] : null,
                   bill.updatedAt ? ['Last edited', `${formatDateTime(bill.updatedAt)} by ${bill.updatedByName ?? 'unknown'}`] : null,
                 ]}

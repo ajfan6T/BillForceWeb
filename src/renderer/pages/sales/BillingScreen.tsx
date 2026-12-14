@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { AlertTriangle, FileText, History, MessageCircle, Plus, Printer, RotateCcw, Save, Search, SplitSquareHorizontal, Star, Trash2, X } from 'lucide-react';
 import { ApiError, call, errorMessage, type ApiOutput } from '../../api';
 import { useQuery, useHotkeys } from '../../hooks';
-import { useAuth } from '../../auth';
+import { useAuth, useFeatures } from '../../auth';
 import { useDialogs, useToast, useUnsavedWarning } from '../../feedback';
 import { Alert, Button, ErrorBox, Loading } from '../../components/ui';
 import { Combobox, DateInput, SegmentedControl, Select, TextInput } from '../../components/forms';
@@ -66,7 +66,10 @@ interface Draft {
   split: boolean;
   splitRows: SplitRow[];
   remarks: string;
+  orderType?: OrderType;
 }
+
+type OrderType = 'dine_in' | 'parcel';
 
 let uidCounter = 0;
 const uid = () => `l${Date.now().toString(36)}${(uidCounter++).toString(36)}`;
@@ -171,6 +174,7 @@ function PosForm({
   const canDiscount = can('billing.discount');
   const canBackdate = can('billing.backdate');
   const canRate = can('billing.rate');
+  const features = useFeatures();
   const userId = session?.userId ?? 0;
 
   /* ------------------------------ state ------------------------------ */
@@ -197,6 +201,8 @@ function PosForm({
   const billDate = editing || dateTouched ? date : cfg.today;
   const [billDiscMode, setBillDiscMode] = useState<'amt' | 'pct'>('amt');
   const [billDiscValue, setBillDiscValue] = useState<number | null>(null);
+  // Restaurants: dine-in or parcel. The price is the same; only the packaging taken out of stock differs.
+  const [orderType, setOrderType] = useState<OrderType>('dine_in');
   const defaultMode = cfg.defaultPaymentMode;
   const [pay, setPay] = useState<PaymentChoice>({ mode: defaultMode, accountId: null });
   const [split, setSplit] = useState(false);
@@ -235,6 +241,7 @@ function PosForm({
         date,
         billDiscMode,
         billDiscValue,
+        orderType,
         pay,
         split,
         splitRows: splitRows.map(({ key: _k, ...r }) => r),
@@ -365,6 +372,7 @@ function PosForm({
         setSplitRows(b.payments.map((p) => ({ key: uid(), mode: p.mode, amount: p.amount, accountId: p.accountId, reference: p.reference })));
       }
       setRemarks(b.remarks ?? '');
+      setOrderType(b.orderType ?? 'dine_in');
       setReady(true);
       focusSearch();
       return;
@@ -383,6 +391,7 @@ function PosForm({
         setSplit(!!d.split);
         setSplitRows(d.splitRows ?? []);
         setRemarks(d.remarks ?? '');
+        setOrderType(d.orderType ?? 'dine_in');
         if (!repeatId) toast.info('Your unsaved bill was restored.');
       }
     } catch {
@@ -421,7 +430,7 @@ function PosForm({
       try {
         if (!lines.length) localStorage.removeItem(DRAFT_KEY(userId));
         else {
-          const d: Draft = { lines, customer, walkInName, walkInPhone, billDiscMode, billDiscValue, pay, split, splitRows, remarks };
+          const d: Draft = { lines, customer, walkInName, walkInPhone, billDiscMode, billDiscValue, pay, split, splitRows, remarks, orderType };
           localStorage.setItem(DRAFT_KEY(userId), JSON.stringify(d));
         }
       } catch {
@@ -429,7 +438,7 @@ function PosForm({
       }
     }, 250);
     return () => clearTimeout(t);
-  }, [editing, ready, userId, lines, customer, walkInName, walkInPhone, billDiscMode, billDiscValue, pay, split, splitRows, remarks]);
+  }, [editing, ready, userId, lines, customer, walkInName, walkInPhone, billDiscMode, billDiscValue, pay, split, splitRows, remarks, orderType]);
 
   /* ------------------------------ calculations ------------------------------ */
   // GST exactly as the core will charge it: a bill keeps the treatment it was made with, IGST for customers in another state.
@@ -687,6 +696,7 @@ function PosForm({
     setSplitRows([]);
     setCashReceived(null);
     setRemarks('');
+    setOrderType('dine_in');
     setSearchText('');
     setError(null);
     setBadKeys(new Set());
@@ -713,7 +723,7 @@ function PosForm({
     const ok = await dialogs.confirm({ title: 'Clear this bill?', message: 'All items on the screen will be removed. Nothing has been saved yet.', confirmText: 'Clear bill', danger: true });
     if (!ok) return;
     // Keep what was cleared so a slip of the keyboard can be undone.
-    const cleared: Draft = { lines: linesRef.current, customer, walkInName, walkInPhone, billDiscMode, billDiscValue, pay, split, splitRows, remarks };
+    const cleared: Draft = { lines: linesRef.current, customer, walkInName, walkInPhone, billDiscMode, billDiscValue, pay, split, splitRows, remarks, orderType };
     reset();
     toast.info(`Bill cleared (${cleared.lines.length} item${cleared.lines.length === 1 ? '' : 's'}).`, { label: 'Undo', onClick: () => void restoreDraft(cleared) });
   };
@@ -739,6 +749,7 @@ function PosForm({
     setSplit(!!d.split);
     setSplitRows(d.splitRows ?? []);
     setRemarks(d.remarks ?? '');
+    setOrderType(d.orderType ?? 'dine_in');
     focusSearch();
   };
 
@@ -829,6 +840,7 @@ function PosForm({
       billDiscountPct: billDiscMode === 'pct' && (canDiscount || editing) ? billDiscValue || null : null,
       payments: pays,
       remarks: remarks.trim() || null,
+      ...(features.menu ? { orderType } : {}),
     };
     setSaving(true);
     setError(null);
@@ -974,6 +986,8 @@ function PosForm({
     'ctrl+s': () => void save(false),
     'alt+w': () => void save(false, true),
     'alt+i': () => void save(false, false, true),
+    // Restaurants: switch between dine-in and parcel.
+    'alt+o': () => features.menu && setOrderType((t) => (t === 'parcel' ? 'dine_in' : 'parcel')),
     F3: () => focusSearch(),
     F4: () => (document.querySelector('.pos-customer input') as HTMLInputElement | null)?.focus(),
     F7: () => billDiscRef.current?.focus(),
@@ -1017,6 +1031,18 @@ function PosForm({
             </span>
           </div>
           <span className="spacer" />
+          {features.menu && (
+            <SegmentedControl<OrderType>
+              size="sm"
+              value={orderType}
+              onChange={setOrderType}
+              aria-label="Order type"
+              options={[
+                { value: 'dine_in', label: 'Dine-in', title: 'Dine-in (Alt+O to switch)' },
+                { value: 'parcel', label: 'Parcel', title: 'Parcel: parcel packaging is taken out of stock (Alt+O to switch)' },
+              ]}
+            />
+          )}
           {!editing && (
             <Button size="sm" variant="ghost" icon={<RotateCcw size={15} />} onClick={repeatLast} disabled={!last.data} title={last.data ? `Copy items of ${last.data.billNo}` : 'No saved bills yet'}>
               Repeat last bill

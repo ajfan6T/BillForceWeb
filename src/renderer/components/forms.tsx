@@ -130,15 +130,17 @@ export function SegmentedControl<V extends string>({
   options,
   size = 'md',
   className = '',
+  'aria-label': ariaLabel,
 }: {
   value: V;
   onChange: (v: V) => void;
   options: Array<{ value: V; label: ReactNode; icon?: ReactNode; title?: string; disabled?: boolean }>;
   size?: 'sm' | 'md' | 'lg';
   className?: string;
+  'aria-label'?: string;
 }) {
   return (
-    <div className={`segmented seg-${size} ${className}`} role="radiogroup">
+    <div className={`segmented seg-${size} ${className}`} role="radiogroup" aria-label={ariaLabel}>
       {options.map((o) => (
         <button
           key={o.value}
