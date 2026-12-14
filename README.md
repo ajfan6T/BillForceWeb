@@ -138,8 +138,10 @@ For several computers sharing the same live data, run the server edition (above)
 
 **https://billforce.in/** is the BILLFORCE website: what the app does, how to install it and the **Download for Windows** button. Short download link: **https://billforce.in/download/**.
 
-- Source: `website/` (plain HTML and CSS, no framework). `npm run build:website` → `dist-website/` (fills in the version and copies the logo).
-- `website/screens/`: screenshots of BILLFORCE running a demo café (sample data), as WebP. `website/fonts/`: the Bricolage Grotesque heading font, self-hosted (SIL Open Font License, `OFL.txt`), so the site loads nothing from other servers.
+- Source: `website/` (plain HTML, CSS and a small `site.js`, no framework). `npm run build:website` → `dist-website/` (fills in the shared parts, the version and the logo).
+- Pages: the home page, landing pages for search (`free-gst-billing-software/`, `restaurant-billing-software/`, `meal-subscription-software/`, `gst-invoice-generator/`), the install guide (`install/`) and the privacy policy. New pages go in `sitemap.xml`.
+- `website/_partials/`: the header, footer, `<head>` tags, icons and closing call to action shared by every page. A page includes one with `<!-- @include header -->`; `{{ROOT}}` in them becomes the relative path to the site root.
+- `website/screens/`: screenshots of BILLFORCE running demo businesses (sample data), as WebP. `website/fonts/`: the Inter font, self-hosted (SIL Open Font License, `Inter-OFL.txt`), with a tiny file for the ₹ sign, so the site loads nothing from other servers.
 - This repository can be private: the website and the downloads are published to the **public** repository [ajfan6T/billforce-releases](https://github.com/ajfan6T/billforce-releases), which holds no source code.
   - `.github/workflows/pages.yml` publishes the website to its `gh-pages` branch on every push to `main`; GitHub Pages serves it at billforce.in (the `CNAME` file comes from `npm run build:website`).
   - `.github/workflows/desktop.yml` publishes each new version there as a release with `Billforce-Setup.exe` (Windows) and `Billforce-Server.tar.gz` (the server edition, built by `npm run package:server`: the built app, a Dockerfile and `README.txt`; installed with `npm ci --omit=dev && npm start` or `docker build`). It also copies any release of this repository that is missing there, with the same files.
