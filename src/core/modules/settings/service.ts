@@ -77,6 +77,25 @@ export const RECEIPT_SCHEMA = z.object({
   markDuplicate: z.boolean(),
 });
 
+export const INVOICE_SCHEMA = z.object({
+  bankName: z.string().trim().max(80, 'Bank name is too long'),
+  accountName: z.string().trim().max(80, 'Account name is too long'),
+  accountNumber: z
+    .string()
+    .trim()
+    .max(30)
+    .regex(/^[0-9A-Za-z -]*$/, 'Use digits (and letters) only'),
+  ifsc: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^([A-Z]{4}0[A-Z0-9]{6})?$/, 'An IFSC has 11 characters, like SBIN0001234'),
+  branch: z.string().trim().max(80, 'Branch is too long'),
+  showUpiQr: z.boolean(),
+  terms: multiline(1000, 'Terms and conditions'),
+  signatory: z.string().trim().max(60, 'Too long'),
+});
+
 const zPrefix = z
   .string()
   .trim()
@@ -129,7 +148,7 @@ export const STOCK_SCHEMA = z.object({ enabled: z.boolean() });
 
 export const MENU_SCHEMA = z.object({ enabled: z.boolean() });
 
-export const EDITABLE_SECTIONS = ['business', 'gst', 'stock', 'menu', 'receipt', 'billing', 'security', 'backup'] as const;
+export const EDITABLE_SECTIONS = ['business', 'gst', 'stock', 'menu', 'receipt', 'invoice', 'billing', 'security', 'backup'] as const;
 export type EditableSection = (typeof EDITABLE_SECTIONS)[number];
 
 const SCHEMAS = {
@@ -138,6 +157,7 @@ const SCHEMAS = {
   stock: STOCK_SCHEMA,
   menu: MENU_SCHEMA,
   receipt: RECEIPT_SCHEMA,
+  invoice: INVOICE_SCHEMA,
   billing: BILLING_SCHEMA,
   security: SECURITY_SCHEMA,
   backup: BACKUP_SCHEMA,
@@ -149,6 +169,7 @@ const SECTION_LABELS: Record<EditableSection, string> = {
   stock: 'stock',
   menu: 'restaurant menu',
   receipt: 'receipt & printer',
+  invoice: 'A4 invoice',
   billing: 'billing',
   security: 'security',
   backup: 'backup',
@@ -170,6 +191,14 @@ const FIELD_LABELS: Record<string, string> = {
   'gst.compositionRate': 'composition tax rate',
   'stock.enabled': 'stock tracking',
   'menu.enabled': 'restaurant menu',
+  'invoice.bankName': 'bank name',
+  'invoice.accountName': 'account name',
+  'invoice.accountNumber': 'account number',
+  'invoice.ifsc': 'IFSC',
+  'invoice.branch': 'branch',
+  'invoice.showUpiQr': 'UPI QR on invoices',
+  'invoice.terms': 'terms and conditions',
+  'invoice.signatory': 'signatory',
   'receipt.header': 'receipt header',
   'receipt.footer': 'receipt footer',
   'receipt.paperWidth': 'paper width',

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import { AlertTriangle, History, MessageCircle, Plus, Printer, RotateCcw, Save, Search, SplitSquareHorizontal, Star, Trash2, X } from 'lucide-react';
+import { AlertTriangle, FileText, History, MessageCircle, Plus, Printer, RotateCcw, Save, Search, SplitSquareHorizontal, Star, Trash2, X } from 'lucide-react';
 import { ApiError, call, errorMessage, type ApiOutput } from '../../api';
 import { useQuery, useHotkeys } from '../../hooks';
 import { useAuth } from '../../auth';
@@ -743,7 +743,7 @@ function PosForm({
   };
 
   /** print: "Save & print" (F9); whatsapp: "Save & WhatsApp" (Alt+W) sends the saved bill to the customer. */
-  const save = async (print: boolean, whatsapp = false) => {
+  const save = async (print: boolean, whatsapp = false, invoice = false) => {
     if (saving) return;
     if (problems.length) {
       const p = problems[0];
@@ -847,7 +847,7 @@ function PosForm({
         toast.success(`Bill ${res.billNo} updated`);
         if (print) await printDoc('bill', res.id);
         if (whatsapp) await wa.send(res.id, waPhone);
-        navigate(`/sales/bills/${res.id}`);
+        navigate(invoice ? `/sales/bills/${res.id}/invoice` : `/sales/bills/${res.id}`);
         return;
       }
       const res = await call('sales.create', { ...input, quotationId: quotationIdRef.current });
@@ -861,6 +861,12 @@ function PosForm({
       void last.reload();
       void recent.reload();
       void reloadCfg();
+      if (invoice) {
+        // The A4 invoice opens with PDF, PNG and Print; the next bill starts from Back or New bill.
+        toast.success(savedText);
+        navigate(`/sales/bills/${res.id}/invoice`);
+        return;
+      }
       if (willPrint) {
         // One message that says what really happened: printed, or saved but not printed (printDoc
         // shows the printer problem itself). The counter stays free for the next customer meanwhile.
@@ -967,6 +973,7 @@ function PosForm({
     'ctrl+p': () => void save(true),
     'ctrl+s': () => void save(false),
     'alt+w': () => void save(false, true),
+    'alt+i': () => void save(false, false, true),
     F3: () => focusSearch(),
     F4: () => (document.querySelector('.pos-customer input') as HTMLInputElement | null)?.focus(),
     F7: () => billDiscRef.current?.focus(),
@@ -1471,6 +1478,9 @@ function PosForm({
             </Button>
             <Button ref={saveOnlyBtnRef} icon={<Save size={16} />} kbd="F10" disabled={saving} onClick={() => void save(false)}>
               {editing ? 'Save changes' : 'Save'}
+            </Button>
+            <Button icon={<FileText size={16} />} disabled={saving} onClick={() => void save(false, false, true)} title="Save the bill and open it as an A4 invoice (PDF, PNG or print) · Alt+I">
+              Invoice
             </Button>
             <Button variant="ghost" kbd="Esc" disabled={saving} onClick={() => void clearBill()}>
               {editing ? 'Discard' : 'New'}

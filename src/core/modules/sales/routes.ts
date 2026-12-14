@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { route, zDate, zId, zOptText, zPaise, zPhone, zPositivePaise, zQty, zSettlementMode } from '../../api/router';
 import * as sales from './service';
+import { billInvoice } from './invoice';
 import { markQuotationConverted } from '../quotations/service';
 
 const zPct = z.number().min(0, 'Discount % cannot be negative').max(100, 'Discount cannot be more than 100%');
@@ -130,6 +131,13 @@ export const salesRoutes = {
     // publicBase: the address of online billing (https), for a link to the bill in the message.
     input: z.object({ id: zId, phone: z.string().trim().max(30).nullish(), publicBase: z.string().trim().max(200).nullish() }),
     handler: (ctx, input) => sales.billWhatsapp(ctx, input.id, input.phone, input.publicBase),
+  }),
+
+  /** The bill as an A4 invoice (business details, logo, GST, advance and balance due), as HTML to show, print or save as PDF / PNG. */
+  'sales.invoice': route({
+    access: [...VIEW],
+    input: z.object({ id: zId }),
+    handler: (ctx, input) => billInvoice(ctx, input.id),
   }),
 
   /** Lines (and customer) to prefill a new bill from an old one. */

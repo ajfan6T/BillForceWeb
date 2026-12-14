@@ -676,7 +676,7 @@ body.pos-active .toasts {
 }
 .pos-actions {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 .pos-actions .btn-primary {
@@ -686,6 +686,10 @@ body.pos-active .toasts {
 }
 .pos-actions .pos-wa {
   grid-column: 1 / -1;
+}
+/* Save, Invoice and New share the last row: words only, so none of them is squeezed. */
+.pos-actions .btn:not(.btn-primary):not(.pos-wa) > svg {
+  display: none;
 }
 .pos-error {
   font-size: 12.5px;
@@ -1203,3 +1207,8 @@ td > span > .sl-cell-sub {
 
 .wa-steps { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
 .wa-steps kbd { font: inherit; font-size: 0.85em; padding: 1px 6px; border: 1px solid var(--border, #d0d7e2); border-bottom-width: 2px; border-radius: 5px; background: var(--surface-2, #f5f7fb); }
+
+/* A4 invoice preview */
+.inv-preview { display: flex; justify-content: center; padding: 8px 0 24px; overflow: hidden; }
+.inv-sheet { position: relative; flex: none; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 10px 30px rgba(0, 0, 0, 0.12); border-radius: 4px; overflow: hidden; }
+.inv-sheet iframe { position: absolute; top: 0; left: 0; border: 0; background: #fff; }

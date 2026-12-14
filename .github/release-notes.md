@@ -8,6 +8,11 @@
 - Backups from the website or the browser edition can be restored in the app, and the other way round.
 
 ### New in this version
+- **A4 invoices**: every bill can now be opened as a full-page A4 invoice (open a bill → **A4 invoice**, or **Invoice** on the billing screen) and downloaded as **PDF** or **PNG**, or printed. It carries your logo, business name, address, phone, email and GSTIN, the customer's address and GSTIN, HSN and GST on every line, the total in words, bank details, a UPI QR code for the balance, terms and a signature line.
+- **Advances on invoices**: the invoice shows what the customer paid with the bill, any advance they had paid earlier that the bill used up (**Advance adjusted**), and the **Balance due**. Record an advance with Customers → Receive payment; a part-paid bill keeps the rest on the customer's account.
+- **Settings → A4 invoice**: your bank details, the UPI QR code, terms and conditions and the words under the signature.
+
+### New in 1.8.1
 - **Online billing on your own server**: the server download now includes `install-linux.sh`, which sets BILLFORCE up on an Ubuntu server (for example AWS Lightsail) as a service that starts by itself, brings in the data from a Windows PC and connects a Cloudflare Tunnel. Running it again updates BILLFORCE and keeps the data and settings.
 
 ### New in 1.8.0
