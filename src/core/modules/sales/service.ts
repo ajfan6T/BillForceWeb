@@ -25,7 +25,7 @@ import { billPaymentLabel, billPaymentMode, calcBill, roundQty, type BillGstTota
 import { formatRate, gstinState, hsnProblem, isGstRate, stateLabel, type GstMode } from '../../../shared/gst';
 import { gstConfig, gstTable, placeOfSupply, useGstAccounts } from '../gst/common';
 import { removeDocumentMoves, shortStockWarnings, writeDocumentMoves, type MoveInput } from '../stock/service';
-import { recipeMoves } from '../menu/service';
+import { menuEnabled, recipeMoves } from '../menu/service';
 import { stockEnabled } from '../stock/valuation';
 import { amountInWords, formatAmount, formatINR, formatQty } from '../../../shared/money';
 import { formatDate, formatTime, fyOf, isValidISODate } from '../../../shared/dates';
@@ -73,6 +73,8 @@ export interface BillInput {
   /** Money received now. Anything left of the total goes on the customer's credit. */
   payments: BillPaymentInput[];
   remarks?: string | null;
+  /** Restaurant: dine-in or parcel (the price is the same; packaging differs). */
+  orderType?: 'dine_in' | 'parcel' | null;
 }
 
 export interface BillRow {
@@ -94,6 +96,7 @@ export interface BillRow {
   credit: number;
   payment_mode: BillPaymentMode;
   remarks: string | null;
+  order_type?: 'dine_in' | 'parcel' | null;
   status: 'active' | 'cancelled';
   revision: number;
   print_count: number;
@@ -239,6 +242,8 @@ export interface BillDetail {
   credit: number;
   paymentMode: BillPaymentMode;
   remarks: string | null;
+  /** Restaurant: dine-in or parcel; null when not recorded. */
+  orderType: 'dine_in' | 'parcel' | null;
   status: 'active' | 'cancelled';
   revision: number;
   printCount: number;
@@ -402,6 +407,7 @@ export function getBill(ctx: Ctx, id: number): BillDetail {
     credit: b.credit,
     paymentMode: b.payment_mode,
     remarks: b.remarks,
+    orderType: b.order_type ?? null,
     status: b.status,
     revision: b.revision,
     printCount: b.print_count,
@@ -479,6 +485,7 @@ interface PreparedBill {
   paymentMode: BillPaymentMode;
   payments: PreparedPayment[];
   remarks: string | null;
+  orderType: 'dine_in' | 'parcel' | null;
   warnings: string[];
   /** Catalogue items billed at other than their list rate (for the activity log). */
   rateChanges: Array<{ itemName: string; listRate: number; rate: number }>;
@@ -753,6 +760,8 @@ function prepareBill(ctx: Ctx, input: BillInput, existing: BillRow | null): Prep
     paymentMode: billPaymentMode(calc.total, payments),
     payments,
     remarks: clean(input.remarks),
+    // Dine-in / parcel matters only for restaurant bills (menu on).
+    orderType: menuEnabled(ctx) ? (input.orderType ?? 'dine_in') : null,
     warnings,
     rateChanges,
     oneTimeLines,
@@ -809,6 +818,7 @@ function billColumns(p: PreparedBill): Record<string, unknown> {
     credit: p.credit,
     payment_mode: p.paymentMode,
     remarks: p.remarks,
+    order_type: p.orderType,
     gst_mode: p.gstMode,
     gst_inclusive: p.gstInclusive ? 1 : 0,
     seller_gstin: p.sellerGstin,
@@ -856,7 +866,7 @@ const lineRefs = (p: PreparedBill) => p.lines.map((l, i) => ({ itemId: l.itemId,
  */
 function billStockMoves(ctx: Ctx, p: PreparedBill, recipe?: MoveInput[]): MoveInput[] {
   const own = lineRefs(p).flatMap((l) => (l.itemId ? [{ itemId: l.itemId, qty: -l.qty, kind: 'sale' as const, line: l.lineNo }] : []));
-  return [...own, ...(recipe ?? recipeMoves(ctx, lineRefs(p)))];
+  return [...own, ...(recipe ?? recipeMoves(ctx, lineRefs(p), { orderType: p.orderType }))];
 }
 
 /**
@@ -871,6 +881,7 @@ function editedRecipeMoves(ctx: Ctx, billId: number, p: PreparedBill): MoveInput
     [billId],
   );
   const oldLines = ctx.db.all<{ item_id: number | null; qty: number }>('SELECT item_id, qty FROM bill_items WHERE bill_id = ? ORDER BY line_no', [billId]);
+  const oldType = ctx.db.value<string | null>('SELECT order_type FROM bills WHERE id = ?', [billId], null);
   const ids = [...new Set([...oldLines.map((l) => l.item_id), ...p.lines.map((l) => l.itemId)].filter((x): x is number => !!x))];
   const dishes = new Set(ids.length ? ctx.db.all<{ id: number }>(`SELECT id FROM items WHERE menu = 1 AND id IN (${ids.join(',')})`).map((r) => r.id) : []);
   const signature = (ls: Array<{ itemId: number | null; qty: number }>) =>
@@ -879,10 +890,10 @@ function editedRecipeMoves(ctx: Ctx, billId: number, p: PreparedBill): MoveInput
       .map((l) => `${l.itemId}:${l.qty}`)
       .sort()
       .join('|');
-  if (recorded.length && signature(oldLines.map((l) => ({ itemId: l.item_id, qty: l.qty }))) === signature(p.lines)) {
+  if (recorded.length && (oldType ?? null) === (p.orderType ?? null) && signature(oldLines.map((l) => ({ itemId: l.item_id, qty: l.qty }))) === signature(p.lines)) {
     return recorded.map((r) => ({ itemId: r.item_id, qty: r.qty, kind: 'sale' as const, line: r.source_line, note: r.note }));
   }
-  return recipeMoves(ctx, lineRefs(p), { force: recorded.length > 0 });
+  return recipeMoves(ctx, lineRefs(p), { force: recorded.length > 0, orderType: p.orderType });
 }
 
 /** `before`: the items (and dish ingredients) on the bill before an edit; see writeDocumentMoves. */
@@ -893,11 +904,13 @@ function writeBillStock(ctx: Ctx, billId: number, p: PreparedBill, opts: { befor
 /** Items a saved bill has, with the ingredients of its dishes. */
 function billStockItems(ctx: Ctx, billId: number): number[] {
   const lines = ctx.db.all<{ item_id: number | null; qty: number; line_no: number; item_name: string }>('SELECT item_id, qty, line_no, item_name FROM bill_items WHERE bill_id = ?', [billId]);
+  const orderType = ctx.db.value<'dine_in' | 'parcel' | null>('SELECT order_type FROM bills WHERE id = ?', [billId], null);
   return [
     ...lines.flatMap((l) => (l.item_id ? [l.item_id] : [])),
     ...recipeMoves(
       ctx,
       lines.map((l) => ({ itemId: l.item_id, qty: l.qty, lineNo: l.line_no, name: l.item_name })),
+      { orderType },
     ).map((m) => m.itemId),
   ];
 }
@@ -1566,6 +1579,7 @@ export function billReceiptDoc(ctx: Ctx, b: BillDetail, opts: { duplicate?: bool
     ['Date', `${formatDate(b.date)}${sameDay ? `  ${formatTime(b.createdAt)}` : ''}`],
   ];
   if (receipt.showCashier && b.createdByName) meta.push(['Cashier', b.createdByName]);
+  if (b.orderType) meta.push(['Order', b.orderType === 'parcel' ? 'Parcel' : 'Dine-in']);
   const g = b.gst;
   const taxInvoice = g.mode === 'regular';
   if (taxInvoice && g.placeOfSupply && (g.interState || g.customerGstin)) meta.push(['Place of supply', stateLabel(g.placeOfSupply)]);

@@ -37,6 +37,7 @@ const zBillInput = z.object({
   billDiscountPct: zPct.nullish(),
   payments: z.array(zPayment).max(10, 'Too many payment rows').default([]),
   remarks: zOptText(500),
+  orderType: z.enum(['dine_in', 'parcel']).nullish(),
 });
 
 const VIEW = ['billing.create', 'billing.view'] as const;
