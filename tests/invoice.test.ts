@@ -1,7 +1,5 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
 import { call, fails, makeApp, register, today } from './helpers';
 
 // A 1x1 PNG, the way Settings > Business saves a logo.
@@ -31,7 +29,6 @@ test('an A4 invoice carries the business, the customer, GST, the advance used an
     assert.equal(inv.billNo, bill.billNo);
     assert.match(inv.fileName, /^Invoice-[A-Za-z0-9-]+$/);
     const html: string = inv.html;
-    fs.writeFileSync(path.join(process.env.BILLFORCE_INVOICE_OUT ?? '/dev/null'), html);
 
     // A4, business details and logo.
     assert.match(html, /@page \{ size: A4/);
