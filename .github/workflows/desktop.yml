@@ -2,6 +2,7 @@
 # and for pushes to main publishes it, with the server edition (Billforce-Server.tar.gz), on the
 # Releases page of the public downloads repository (the "publish" job below):
 #   https://github.com/ajfan6T/billforce-releases/releases/latest/download/Billforce-Setup.exe
+# The same releases, with the same files, are listed on this repository's Releases page too.
 # A published release is never changed: its installer (and so its SHA-256) stays as it was first
 # published. To publish a new installer, raise the version in package.json.
 # Other branches keep the installer as a downloadable artifact of the run.
@@ -149,3 +150,20 @@ jobs:
           else
             gh release create "$TAG" release/Billforce-Setup.exe release/Billforce-Server.tar.gz --repo "$RELEASES_REPO" --title "BILLFORCE $VERSION" --notes-file .github/release-notes.md --latest
           fi
+      - name: List the published versions on this repository's Releases page too (same files, same SHA-256)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLIC_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          # Oldest first, so the newest copied release ends up as the latest one here.
+          for TAG in $(GH_TOKEN="$PUBLIC_TOKEN" gh release list --repo "$RELEASES_REPO" --limit 100 --json tagName,createdAt --jq 'sort_by(.createdAt) | .[].tagName'); do
+            if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then continue; fi
+            DIR="$RUNNER_TEMP/mirror/$TAG"; mkdir -p "$DIR"
+            GH_TOKEN="$PUBLIC_TOKEN" gh release download "$TAG" --repo "$RELEASES_REPO" --dir "$DIR" || echo "$TAG has no files to copy"
+            GH_TOKEN="$PUBLIC_TOKEN" gh release view "$TAG" --repo "$RELEASES_REPO" --json body --jq .body > "$DIR.notes"
+            TITLE=$(GH_TOKEN="$PUBLIC_TOKEN" gh release view "$TAG" --repo "$RELEASES_REPO" --json name --jq .name)
+            FILES=$(find "$DIR" -type f)
+            # The tag points at the main commit being published when it does not exist here yet.
+            gh release create "$TAG" $FILES --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TITLE" --notes-file "$DIR.notes"
+            echo "Listed $TAG here"
+          done
