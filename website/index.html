@@ -2,548 +2,248 @@
 <html lang="en-IN">
 <head>
   <!-- @include head -->
-  <title>Free GST Billing Software, Online &amp; Offline · BILLFORCE</title>
-  <meta name="description" content="Free GST billing, inventory and accounts software for Indian shops, restaurants and wholesalers. Bill online from any phone or PC, or offline on Windows. A4 invoices, WhatsApp bills, no subscription.">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <title>BILLFORCE · Free billing software, online &amp; offline (GST, POS)</title>
+  <meta name="description" content="BILLFORCE is free billing software for Indian shops. GST bills and fast POS billing, online in your browser at billit.billforce.in or offline with the Windows app. Easy to learn, ₹0.">
   <link rel="canonical" href="https://billforce.in/">
-
   <meta property="og:site_name" content="BILLFORCE">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:url" content="https://billforce.in/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="BILLFORCE · Free GST billing for every Indian business">
-  <meta property="og:description" content="Billing, stock, accounts and GST in one free app. Bill online from any device, or offline on Windows. A4 invoices, WhatsApp bills, restaurant recipes and subscription management.">
+  <meta property="og:url" content="https://billforce.in/">
+  <meta property="og:title" content="BILLFORCE · Free billing, online &amp; offline">
+  <meta property="og:description" content="GST bills and fast POS billing for your shop. Bill online at billit.billforce.in or offline on Windows. Free of cost.">
   <meta property="og:image" content="https://billforce.in/screens/og.jpg">
-  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The BILLFORCE dashboard showing today's sales, cash and bank balances and a 30-day sales chart.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="BILLFORCE · Free GST billing for every Indian business">
-  <meta name="twitter:description" content="Billing, stock, accounts and GST in one free app. Bill online from any device, or offline on Windows.">
-  <meta name="twitter:image" content="https://billforce.in/screens/og.jpg">
-
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+  <link rel="modulepreload" href="vendor/three/three.module.min.js">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": "https://billforce.in/#organization",
-        "name": "BILLFORCE",
-        "url": "https://billforce.in/",
-        "logo": { "@type": "ImageObject", "url": "https://billforce.in/icon.png", "width": 512, "height": 512 },
-        "email": "info@billforce.in",
-        "areaServed": { "@type": "Country", "name": "India" },
-        "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "info@billforce.in", "areaServed": "IN", "availableLanguage": "en" },
-        "sameAs": [
-          "https://www.instagram.com/billforce.in/",
-          "https://www.linkedin.com/company/billforce/",
-          "https://github.com/ajfan6T/billforce-releases"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://billforce.in/#website",
-        "url": "https://billforce.in/",
-        "name": "BILLFORCE",
-        "inLanguage": "en-IN",
-        "publisher": { "@id": "https://billforce.in/#organization" }
-      },
-      {
         "@type": "SoftwareApplication",
-        "@id": "https://billforce.in/#software",
         "name": "BILLFORCE",
-        "alternateName": "BILLFORCE billing, stock, accounts and GST software",
-        "description": "Free GST billing, inventory and accounts software for Indian shops, restaurants and wholesalers. Bill online at billit.billforce.in from any phone, tablet or computer, or install the Windows app and work offline.",
         "url": "https://billforce.in/",
         "applicationCategory": "BusinessApplication",
-        "applicationSubCategory": "Point of sale, GST billing and accounting",
-        "operatingSystem": "Web browser, Windows 10, Windows 11",
+        "operatingSystem": "Windows, Web browser",
         "softwareVersion": "{{VERSION}}",
-        "inLanguage": "en-IN",
-        "image": "https://billforce.in/screens/dashboard.webp",
-        "screenshot": [
-          "https://billforce.in/screens/dashboard.webp",
-          "https://billforce.in/screens/billing.webp",
-          "https://billforce.in/screens/invoice.webp",
-          "https://billforce.in/screens/subscription.webp"
-        ],
-        "featureList": [
-          "GST billing with CGST, SGST and IGST",
-          "A4 tax invoices with your logo, bank details and advance adjusted, as PDF or PNG",
-          "58 mm and 80 mm receipt printing with a UPI QR code",
-          "Bills sent on WhatsApp",
-          "Online billing from any phone or computer, and an offline Windows app",
-          "Stock, purchases, quotations, sales returns and credit notes",
-          "Restaurant recipes, sub-recipes, ingredient brands and packaging stock",
-          "Dine-in and parcel orders",
-          "Subscription management: passes with day-wise menus, meal tracking, payments and dues",
-          "Double-entry accounts, profit and loss, balance sheet, trial balance",
-          "GST summary, sales and purchase registers, HSN summary",
-          "Staff logins with permissions",
-          "Automatic backups and Excel, CSV and PDF exports"
-        ],
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://billforce.in/#pricing" },
-        "publisher": { "@id": "https://billforce.in/#organization" }
+        "downloadUrl": "https://github.com/ajfan6T/billforce-releases/releases/latest/download/Billforce-Setup.exe",
+        "description": "Free billing software for Indian shops: GST bills and POS billing, online in the browser or offline on Windows.",
+        "featureList": ["Offline billing", "Online billing", "GST bills (CGST, SGST, IGST)", "POS billing", "UPI QR on bills", "Thermal and A4 printing", "WhatsApp bills"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
       },
       {
-        "@type": "FAQPage",
-        "@id": "https://billforce.in/#faq",
-        "mainEntity": [
-          { "@type": "Question", "name": "Is BILLFORCE really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Online billing at billit.billforce.in and the Windows app are both free, with no subscription, no invoice limit, no trial period and no card. It is the whole program: billing, GST, stock, purchases, accounts, staff logins and reports." } },
-          { "@type": "Question", "name": "Do I need the internet?", "acceptedAnswer": { "@type": "Answer", "text": "Not with the Windows app: billing, stock, accounts, printing and backups all work offline. Online billing at billit.billforce.in needs the internet and works from any phone, tablet or computer. Both use the same backup, so you can move between them." } },
-          { "@type": "Question", "name": "Can I bill from my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open billit.billforce.in in the browser of any Android phone, iPhone, tablet or computer and sign in. Every device works on the same live books, so the owner can check today's sales from home." } },
-          { "@type": "Question", "name": "Can it make A4 GST invoices with my logo?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Any bill opens as an A4 tax invoice with your logo, address, GSTIN, the customer's GSTIN, bank details, terms and the GST table. Advances the customer paid earlier are adjusted on it. Download it as a PDF or PNG, or print it." } },
-          { "@type": "Question", "name": "Does it work for restaurants and cafés?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Build a menu with recipes and sub-recipes, map ingredient brands and pack sizes, and add packaging per dish. Mark each order dine-in or parcel at the same price; every sale takes its ingredients and packaging out of stock, and the food cost shows per dish." } },
-          { "@type": "Question", "name": "Can I manage subscriptions?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Create passes such as a Meal Pass, Juice Pass or Chicken Pass for 5, 7, 14, 15 or 30 days, plan the menu meal by meal for each weekday or each day, sell the pass with full or part payment, and tick off meals as they are served. You always see meals left and money due." } },
-          { "@type": "Question", "name": "How do I send a bill on WhatsApp?", "acceptedAnswer": { "@type": "Answer", "text": "Press Save and WhatsApp (Alt+W) on the billing screen. The customer's chat opens with a short message typed in. Online, the message has a link to the bill with your logo; in the Windows app the bill picture is copied, ready to paste." } },
-          { "@type": "Question", "name": "Which printers work?", "acceptedAnswer": { "@type": "Answer", "text": "Any printer installed on the computer, including 58 mm and 80 mm thermal receipt printers for bills and normal A4 printers for invoices." } },
-          { "@type": "Question", "name": "Can I move from my current billing software?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Import your items with their rates, GST and HSN codes from Excel, add your customers, and enter opening stock and balances. You can keep your old software for old bills and start fresh bills in BILLFORCE." } },
-          { "@type": "Question", "name": "Is my data safe?", "acceptedAnswer": { "@type": "Answer", "text": "Every business's data is kept apart from every other business, online logins go over HTTPS, and owner, manager and cashier logins see only what you allow. You can download a full backup at any time; the Windows app keeps your data on your own PC with automatic backups." } },
-          { "@type": "Question", "name": "Will BILLFORCE file my GST return?", "acceptedAnswer": { "@type": "Answer", "text": "No. BILLFORCE prepares the figures you or your accountant need for GSTR-1 and GSTR-3B: the GST summary, sales and purchase registers and the HSN summary, with Excel export. Filing on the GST portal is still done by you or your CA." } }
-        ]
+        "@type": "Organization",
+        "name": "BILLFORCE",
+        "url": "https://billforce.in/",
+        "logo": "https://billforce.in/icon.png",
+        "email": "info@billforce.in",
+        "sameAs": ["https://www.instagram.com/billforce.in/", "https://www.linkedin.com/company/billforce/"]
       }
     ]
   }
   </script>
 </head>
-<body>
+<body class="home">
   <!-- @include icons -->
   <!-- @include header -->
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap">
+    <!-- 3D claw machine (machine.js) -->
+    <section class="machine" data-machine aria-labelledby="hero-title">
+      <canvas class="machine-canvas" role="img" aria-label="3D claw machine full of BILLFORCE feature cubes. Move to aim, click to grab."></canvas>
+      <div class="machine-boot" aria-hidden="true"><span>LOADING 3D</span><i></i></div>
+      <p class="edge-text" aria-hidden="true">BILLING MADE SIMPLE <b>✦</b> GRAB A FEATURE <b>✦</b> ₹0</p>
+
+      <div class="machine-ui">
         <div class="hero-copy">
-          <a class="pill" href="#whats-new"><b>New</b>A4 invoices, restaurant recipes &amp; subscription management<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <h1 id="hero-title">GST billing, stock &amp; accounts. <span class="hl">Free for every Indian business.</span></h1>
-          <p class="lead">BILLFORCE runs the counter of shops, restaurants and wholesalers: fast GST bills, A4 invoices, WhatsApp receipts, stock, purchases and proper books. Bill online from any phone or computer, or offline on Windows.</p>
-          <div class="actions">
-            <a class="btn btn-primary btn-lg" href="https://billit.billforce.in/" data-cta="hero">Start billing free<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-ghost btn-lg" href="https://github.com/ajfan6T/billforce-releases/releases/latest/download/Billforce-Setup.exe" data-cta="hero-download"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download for Windows</a>
+          <p class="kicker"><span class="live"></span>FREE BILLING SOFTWARE FOR INDIA</p>
+          <h1 id="hero-title">Billing, <span class="blue">online</span> &amp; <span class="outline">offline.</span> <span class="gold-mark">Free.</span></h1>
+          <p class="hero-sub">GST bills and fast POS billing for your shop. Use it in the browser, or without internet on Windows.</p>
+          <div class="hero-actions" data-hero-actions>
+            <a class="btn btn-primary btn-lg" href="https://billit.billforce.in/">Bill online<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-dark btn-lg" href="https://github.com/ajfan6T/billforce-releases/releases/latest/download/Billforce-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download .exe</a>
           </div>
-          <ul class="assure">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No subscription, ever</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No invoice limit</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No card needed</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Works offline on Windows</li>
-          </ul>
         </div>
 
-        <div class="stage">
-          <div class="window">
-            <div class="window-bar" aria-hidden="true"><span class="dots"><i></i></span><span class="url"><svg class="icon"><use href="#i-lock"/></svg>billit.billforce.in</span><span class="spacer"></span></div>
-            <img class="screen" src="./screens/dashboard.webp" width="1920" height="1200" fetchpriority="high"
-              alt="The BILLFORCE dashboard of a café: today's sales of ₹13,154 from 33 bills, cash and bank balances, money to collect and to pay, profit this month, a 30-day sales chart, sales by payment mode, top items and recent bills.">
+        <div class="panel" role="group" aria-label="Claw machine controls">
+          <p class="panel-title"><span class="desk">CONTROL PANEL</span><span class="touch">TAP THE PIT TO GRAB</span></p>
+          <button class="chip" type="button" data-act="aim"><span>RANDOM AIM</span><i>01</i></button>
+          <button class="chip chip-gold" type="button" data-act="grab"><span>GRAB</span><i>02</i></button>
+          <button class="chip" type="button" data-act="shake"><span>SHAKE IT</span><i>03</i></button>
+          <button class="chip" type="button" data-act="rain"><span>DON'T CLICK</span><i>!!</i></button>
+          <button class="chip" type="button" data-act="reset"><span>START OVER</span><i>05</i></button>
+          <div class="counter">
+            <div class="counter-top"><span>[ GRABBED ]</span><span>V{{VERSION}}</span></div>
+            <p class="counter-num"><b data-count>00</b><span>/ <i data-count-total>08</i></span></p>
+            <p class="counter-label">FEATURES FOUND</p>
+            <div class="counter-dots" aria-hidden="true"><i data-feature-dot></i><i data-feature-dot></i><i data-feature-dot></i><i data-feature-dot></i><i data-feature-dot></i><i data-feature-dot></i><i data-feature-dot></i><i data-feature-dot></i></div>
+            <div class="barcode" aria-hidden="true"></div>
           </div>
-          <div class="paper"><img src="./screens/receipt.webp" width="620" height="1362" alt="A printed BILLFORCE receipt with the café's logo, GSTIN, items, GST table, the balance on credit and a UPI QR code to pay it."></div>
-          <div class="chip chip-1" aria-hidden="true"><span class="badge"><svg class="icon"><use href="#i-printer"/></svg></span><span><b>Bill saved &amp; printed</b>INV/26-27/2072 · ₹845 · UPI</span></div>
-          <div class="chip chip-2" aria-hidden="true"><span class="badge"><svg class="icon"><use href="#i-message"/></svg></span><span><b>Sent on WhatsApp</b>The customer taps to see the bill</span></div>
+          <button class="sound" type="button" data-sound aria-pressed="false"><span class="sound-dot" aria-hidden="true"></span><span data-sound-label>SOUND OFF</span></button>
         </div>
-      </div>
-    </section>
 
-    <div class="trust" aria-label="Who uses BILLFORCE">
-      <div class="wrap">
-        <p class="trust-label">Running the counter every day at</p>
-        <div class="logos">
-          <a class="logo-card" href="https://dietfactory.in/" target="_blank" rel="noopener"><img src="./clients/diet-factory.webp" width="520" height="276" alt="Diet Factory" loading="lazy"><span>Café<br>Bengaluru</span></a>
-          <a class="logo-card" href="https://qualitydatesandnuts.com/" target="_blank" rel="noopener"><img src="./clients/quality-dates-and-nuts.png" width="400" height="408" alt="Quality Dates &amp; Nuts" loading="lazy"><span>Dates, nuts<br>&amp; dry fruits</span></a>
-        </div>
-        <div class="badges">
-          <span class="badge-item"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg>GST-ready: CGST · SGST · IGST</span>
-          <span class="badge-item"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Your data, your backups</span>
-        </div>
-      </div>
-    </div>
-
-    <section aria-labelledby="why-title">
-      <div class="wrap">
-        <div class="section-head center reveal">
-          <span class="kicker">Why BILLFORCE</span>
-          <h2 id="why-title">Everything a paid billing app does, without the yearly bill.</h2>
-          <p>One app from the billing counter to the balance sheet. Every bill, purchase and payment updates your stock and accounts on its own.</p>
-        </div>
-        <div class="stats reveal">
-          <div class="stat"><b>₹0</b><span>Free online and on Windows. Not a trial, not a cut-down plan.</span></div>
-          <div class="stat"><b>No limits</b><span>Bill as much as you sell: no cap on bills, items or customers.</span></div>
-          <div class="stat"><b>2 ways</b><span>In the browser on any device, or the offline Windows app.</span></div>
-          <div class="stat"><b>58 · 80 · A4</b><span>Thermal receipts and full-page GST tax invoices.</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="industries" class="alt" aria-labelledby="ind-title">
-      <div class="wrap">
-        <div class="section-head center reveal">
-          <span class="kicker">Built for your business</span>
-          <h2 id="ind-title">Made for the way Indian businesses bill.</h2>
-          <p>Kirana and retail counters, restaurants and cloud kitchens, tiffin services and wholesale distributors use the same app, with the parts each one needs.</p>
-        </div>
-        <div class="grid reveal">
-          <a class="card" href="./free-gst-billing-software/">
-            <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg></span>
-            <h3>Retail &amp; kirana stores</h3>
-            <p>Barcode billing, MRP-inclusive prices, low-stock alerts, credit customers and a UPI QR on every receipt.</p>
-            <span class="more">Free GST billing<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="card" href="./restaurant-billing-software/">
-            <span class="icon-box amber"><svg class="icon" aria-hidden="true"><use href="#i-utensils"/></svg></span>
-            <h3>Restaurants, cafés &amp; cloud kitchens</h3>
-            <p>Dine-in and parcel orders, recipes and sub-recipes, packaging stock and food cost per dish.</p>
-            <span class="more">Restaurant billing<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="card" href="./subscription-management-software/">
-            <span class="tag">New</span>
-            <span class="icon-box green"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
-            <h3>Subscription management</h3>
-            <p>Manage 7, 15 or 30-day subscriptions for tiffin services and diet kitchens: menus, meals served and money due.</p>
-            <span class="more">Manage subscriptions<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="card" href="./gst-invoice-generator/">
-            <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span>
-            <h3>Wholesale &amp; distributors</h3>
-            <p>A4 tax invoices with GSTIN and bank details, IGST for other states, quotations, credit limits and statements.</p>
-            <span class="more">GST invoices<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="card" href="./restaurant-billing-software/">
-            <span class="icon-box amber"><svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg></span>
-            <h3>Bakeries &amp; sweet shops</h3>
-            <p>Sell by the kg or the piece, track what each batch costs to make, and take advance orders with the balance due.</p>
-            <span class="more">Recipes &amp; costing<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="card" href="./free-gst-billing-software/">
-            <span class="icon-box green"><svg class="icon" aria-hidden="true"><use href="#i-basket"/></svg></span>
-            <h3>Dry fruits, grocery &amp; specialty</h3>
-            <p>Loose and packed items with HSN codes, purchases with input credit, stock value and profit by item.</p>
-            <span class="more">Stock &amp; purchases<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" aria-label="Features">
-      <div class="wrap">
-        <article class="story reveal">
-          <div class="story-copy">
-            <span class="kicker">Billing counter</span>
-            <h2>Bill in seconds, right from the keyboard.</h2>
-            <p>Type a few letters or scan a barcode and press Enter. BILLFORCE remembers what your regulars usually buy and puts it one click away, so the queue keeps moving.</p>
-            <ul class="points">
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Cash, UPI, bank, credit</b> or a split of them, with the change worked out for you.</span></li>
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>GST on every line</b>: CGST and SGST in your state, IGST for another, inclusive or exclusive prices.</span></li>
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Prints instantly</b> on a 58 mm or 80 mm receipt printer, with a UPI QR code for the amount due.</span></li>
-            </ul>
-            <div class="keys" aria-label="Keyboard shortcuts">
-              <span><kbd>F2</kbd> New bill</span>
-              <span><kbd>F9</kbd> Save &amp; print</span>
-              <span><kbd>Alt</kbd><kbd>W</kbd> Save &amp; WhatsApp</span>
-            </div>
-          </div>
-          <div class="window">
-            <div class="window-bar" aria-hidden="true"><span class="dots"><i></i></span><span class="url"><svg class="icon"><use href="#i-lock"/></svg>billit.billforce.in/billing</span><span class="spacer"></span></div>
-            <img class="screen" src="./screens/billing.webp" width="1600" height="1000" loading="lazy"
-              alt="The BILLFORCE billing screen: four items on a bill for a regular customer, her usual items as quick buttons, UPI selected as payment, a total of ₹845 and the Save & print, Save & WhatsApp and Save buttons.">
-          </div>
-        </article>
-
-        <article class="story flip reveal" id="whats-new">
-          <div class="story-copy">
-            <span class="kicker">A4 tax invoices <span class="new">New</span></span>
-            <h2>Professional GST invoices, with advances adjusted.</h2>
-            <p>Some customers want a proper invoice; some pay an advance first. Open any bill as an A4 tax invoice with your logo and business details, and download it as a PDF or PNG.</p>
-            <ul class="points">
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Everything on it</b>: logo, address, GSTIN, place of supply, the customer's GSTIN, HSN codes and the GST table.</span></li>
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Advances adjusted</b> against the invoice, with the balance due and a UPI QR code to pay it.</span></li>
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Bank details and terms</b> printed at the bottom, set once in Settings.</span></li>
-            </ul>
-            <a class="link-arrow" href="./gst-invoice-generator/">About the GST invoice generator<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-          <div class="window">
-            <div class="window-bar" aria-hidden="true"><span class="dots"><i></i></span><span class="url"><svg class="icon"><use href="#i-lock"/></svg>billit.billforce.in/invoice</span><span class="spacer"></span></div>
-            <img class="screen" src="./screens/invoice.webp" width="1600" height="1000" loading="lazy"
-              alt="An A4 tax invoice in BILLFORCE for a corporate lunch order: the kitchen's logo, address and GSTIN, the customer's GSTIN, bank details, items with HSN codes and 5% GST, the invoice total of ₹15,830, an advance of ₹5,000 adjusted and the balance due, with Download PDF, Download PNG and Print buttons.">
-          </div>
-        </article>
-
-        <article class="story reveal">
-          <div class="story-copy">
-            <span class="kicker">Bills that look like yours</span>
-            <h2>Your logo on the bill. The bill on WhatsApp.</h2>
-            <p>Add your logo once and every bill, quotation and receipt carries it. Then send the bill without printing it at all.</p>
-            <ul class="points">
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Save &amp; WhatsApp</b> opens the customer's chat with the message typed in. Online, it links to the bill with your logo.</span></li>
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>No retyping numbers</b>: the customer's number on the bill is used, and BILLFORCE asks only when there is none.</span></li>
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Balance due?</b> The receipt carries a UPI QR code for exactly that amount.</span></li>
-            </ul>
-          </div>
-          <div class="duo">
-            <div class="window">
-              <div class="window-bar" aria-hidden="true"><span class="dots"><i></i></span><span class="url"><svg class="icon"><use href="#i-lock"/></svg>billit.billforce.in/bills</span><span class="spacer"></span></div>
-              <img class="screen" src="./screens/bill-detail.webp" width="1600" height="1000" loading="lazy"
-                alt="A saved bill in BILLFORCE with Print, WhatsApp, Edit, Sales return and Repeat bill buttons, the customer and payment, the items with GST, and the printed receipt with the café's logo beside it.">
-            </div>
-            <div class="paper"><img src="./screens/receipt.webp" width="620" height="1362" loading="lazy" alt="The receipt as a picture, the way it is sent on WhatsApp."></div>
-          </div>
-        </article>
-
-        <article class="story flip reveal">
-          <div class="story-copy">
-            <span class="kicker">Restaurants &amp; cafés <span class="new">New</span></span>
-            <h2>Know what every plate really costs.</h2>
-            <p>Give each dish its recipe and packaging. Every sale takes the ingredients, sub-recipes and containers out of stock on its own, so the stock in the app matches the kitchen.</p>
-            <ul class="points">
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Sub-recipes</b> such as gravies, marinades and batters, made in batches and used across dishes.</span></li>
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Brands and pack sizes</b> mapped to one ingredient: buy Nandini 1 kg or Amul 400 g, stock stays in curd.</span></li>
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Dine-in or parcel</b> at the same price, with containers, lids and bags taken only for parcels.</span></li>
-            </ul>
-            <a class="link-arrow" href="./restaurant-billing-software/">See restaurant billing<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-          <div class="window">
-            <div class="window-bar" aria-hidden="true"><span class="dots"><i></i></span><span class="url"><svg class="icon"><use href="#i-lock"/></svg>billit.billforce.in/menu</span><span class="spacer"></span></div>
-            <img class="screen" src="./screens/recipe.webp" width="1600" height="1000" loading="lazy"
-              alt="Editing a dish in BILLFORCE: Paneer Tikka Bowl at ₹240, the same price for dine-in and parcel, with a recipe of 220 g of a paneer tikka marinade sub-recipe and 150 g of basmati rice, and packaging of one 500 ml container for parcels only and two napkins on every order.">
-          </div>
-        </article>
-
-        <article class="story reveal">
-          <div class="story-copy">
-            <span class="kicker">Subscriptions <span class="new">New</span></span>
-            <h2>Manage subscriptions. Track every meal served.</h2>
-            <p>Run a tiffin service, a juice bar or a diet kitchen on subscriptions. Plan the menu once, sell the subscription, and tick meals off as they go out.</p>
-            <ul class="points">
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Juice Pass, Meal Pass, Chicken Pass</b> or your own, for 5, 7, 14, 15 or 30 days, with days off.</span></li>
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Menus by weekday or day by day</b>, meal by meal: breakfast, lunch, dinner, snacks.</span></li>
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Meals left and money due</b> for every customer, with part payments and a kitchen list for the day.</span></li>
-            </ul>
-            <a class="link-arrow" href="./subscription-management-software/">See subscription management<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-          <div class="window">
-            <div class="window-bar" aria-hidden="true"><span class="dots"><i></i></span><span class="url"><svg class="icon"><use href="#i-lock"/></svg>billit.billforce.in/subscriptions</span><span class="spacer"></span></div>
-            <img class="screen" src="./screens/subscription.webp" width="1600" height="1000" loading="lazy"
-              alt="A 7-day Healthy Meal Pass in BILLFORCE: 6 of 14 meals served, 8 remaining, ₹1,000 paid and ₹499 due, the meals day by day with lunch and breakfast for each date, and the customer, pass dates and payments on the side.">
-          </div>
-        </article>
-
-        <article class="story flip reveal" id="online">
-          <div class="story-copy">
-            <span class="kicker">Online &amp; offline</span>
-            <h2>Bill from your phone. Or keep billing when the internet doesn't.</h2>
-            <p>Sign in at <a href="https://billit.billforce.in/">billit.billforce.in</a> on any phone, tablet or computer, and every device works on the same live books. Or install the Windows app and bill with no internet at all.</p>
-            <ul class="points">
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>A phone behind the counter</b>, a tablet at the table, the owner's laptop at home: same business, same numbers.</span></li>
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Offline on Windows</b> with automatic backups to a folder, a pen drive or OneDrive.</span></li>
-              <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Move any time</b>: a backup from one opens in the other.</span></li>
-            </ul>
-          </div>
-          <div class="phones">
-            <figure class="phone">
-              <img src="./screens/phone-billing.webp" width="780" height="1600" loading="lazy" alt="BILLFORCE online on a phone: a new bill with three items as cards, each with quantity buttons, rate, discount and amount.">
-              <figcaption>You bill on your phone</figcaption>
-            </figure>
-            <figure class="phone">
-              <img src="./screens/phone-bill-link.webp" width="780" height="1600" loading="lazy" alt="The bill as the customer sees it after tapping the link in WhatsApp: the café's logo, address, GSTIN, the items, total and GST.">
-              <figcaption>The customer taps the link</figcaption>
-            </figure>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="tour" class="alt" aria-labelledby="tour-title">
-      <div class="wrap">
-        <div class="section-head center reveal">
-          <span class="kicker">Reports</span>
-          <h2 id="tour-title">Know your numbers before you close for the day.</h2>
-          <p>Every bill, purchase and payment goes into proper double-entry books. Reports are always up to date and export to Excel, CSV or PDF for your accountant.</p>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Reports">
-          <button type="button" role="tab" id="tab-sales" aria-controls="panel-sales" aria-selected="true">Sales</button>
-          <button type="button" role="tab" id="tab-pl" aria-controls="panel-pl" aria-selected="false" tabindex="-1">Profit &amp; loss</button>
-          <button type="button" role="tab" id="tab-gst" aria-controls="panel-gst" aria-selected="false" tabindex="-1">GST</button>
-          <button type="button" role="tab" id="tab-stock" aria-controls="panel-stock" aria-selected="false" tabindex="-1">Stock</button>
-          <button type="button" role="tab" id="tab-dues" aria-controls="panel-dues" aria-selected="false" tabindex="-1">Dues</button>
-        </div>
-        <figure class="tour-panel" id="panel-sales" role="tabpanel" aria-labelledby="tab-sales">
-          <div class="window"><div class="window-bar" aria-hidden="true"><span class="dots"><i></i></span><span class="url">Sales insights</span><span class="spacer"></span></div>
-            <img class="screen" src="./screens/sales-insights.webp" width="1600" height="1000" loading="lazy" alt="Sales insights for October: net sales ₹4,10,548 from 1,098 bills, an average bill of ₹373.91, and net sales by day as a chart and a table."></div>
-          <figcaption>Net sales by day, month, item, customer and payment mode, with average bill, discounts and returns.</figcaption>
-        </figure>
-        <figure class="tour-panel" id="panel-pl" role="tabpanel" aria-labelledby="tab-pl" hidden>
-          <div class="window"><div class="window-bar" aria-hidden="true"><span class="dots"><i></i></span><span class="url">Profit &amp; loss</span><span class="spacer"></span></div>
-            <img class="screen" src="./screens/profit-loss.webp" width="1600" height="1000" loading="lazy" alt="Profit and loss for this financial year: net sales, gross profit, purchases and expenses, net profit and net margin, with the trading account below."></div>
-          <figcaption>Profit and loss for any period, with gross profit, net margin and a comparison with last year.</figcaption>
-        </figure>
-        <figure class="tour-panel" id="panel-gst" role="tabpanel" aria-labelledby="tab-gst" hidden>
-          <div class="window"><div class="window-bar" aria-hidden="true"><span class="dots"><i></i></span><span class="url">GST summary</span><span class="spacer"></span></div>
-            <img class="screen" src="./screens/gst.webp" width="1600" height="1000" loading="lazy" alt="The GST summary for September: output tax on sales split into CGST and SGST, input tax credit on purchases, and the tax payable."></div>
-          <figcaption>Output tax, input credit and what to pay, ready for GSTR-3B. Sales and purchase registers and the HSN summary too.</figcaption>
-        </figure>
-        <figure class="tour-panel" id="panel-stock" role="tabpanel" aria-labelledby="tab-stock" hidden>
-          <div class="window"><div class="window-bar" aria-hidden="true"><span class="dots"><i></i></span><span class="url">Stock levels</span><span class="spacer"></span></div>
-            <img class="screen" src="./screens/stock.webp" width="1600" height="1000" loading="lazy" alt="Stock levels of packaged goods: quantity in stock, low-stock level, average cost, stock value and status for each item."></div>
-          <figcaption>What is on the shelf, valued at average cost, with low-stock and out-of-stock alerts.</figcaption>
-        </figure>
-        <figure class="tour-panel" id="panel-dues" role="tabpanel" aria-labelledby="tab-dues" hidden>
-          <div class="window"><div class="window-bar" aria-hidden="true"><span class="dots"><i></i></span><span class="url">Customer outstanding</span><span class="spacer"></span></div>
-            <img class="screen" src="./screens/outstanding.webp" width="1600" height="1000" loading="lazy" alt="Customer outstanding: five customers who owe money, how much each owes, their last bill and payment, and days since they last paid."></div>
-          <figcaption>Who owes you, how much, and how long since they last paid. Statements, receipts and credit limits built in.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section aria-labelledby="all-title">
-      <div class="wrap">
-        <div class="section-head center reveal">
-          <span class="kicker">All included</span>
-          <h2 id="all-title">One app for the whole business.</h2>
-        </div>
-        <div class="features reveal">
-          <div class="feature"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg></span><div><h3>Fast billing (POS)</h3><p>Keyboard and barcode billing, split payments, UPI QR and WhatsApp bills.</p></div></div>
-          <div class="feature"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><div><h3>Quotations &amp; returns</h3><p>Quotation to bill in one click, sales returns, credit notes and customer statements.</p></div></div>
-          <div class="feature"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span><div><h3>Purchases</h3><p>Purchase orders and bills with input credit, debit notes and supplier payments.</p></div></div>
-          <div class="feature"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span><div><h3>Stock</h3><p>Stock levels, item ledger, stock counts, low-stock alerts and average cost.</p></div></div>
-          <div class="feature"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-chef"/></svg></span><div><h3>Menu &amp; recipes</h3><p>Recipes, sub-recipes, packaging, dine-in and parcel, and food cost per dish.</p></div></div>
-          <div class="feature"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><h3>Subscriptions</h3><p>Manage subscriptions with planned menus, meals served and payments due.</p></div></div>
-          <div class="feature"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><div><h3>Accounts</h3><p>Cash and bank books, expenses, loans, partners, P&amp;L, balance sheet and trial balance.</p></div></div>
-          <div class="feature"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span><div><h3>GST</h3><p>CGST, SGST, IGST, composition scheme, GST summary, registers and HSN summary.</p></div></div>
-          <div class="feature"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><div><h3>Staff &amp; control</h3><p>Owner, manager and cashier logins, attendance, salary and an activity log.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="compare" class="alt" aria-labelledby="compare-title">
-      <div class="wrap">
-        <div class="section-head center reveal">
-          <span class="kicker">Compare</span>
-          <h2 id="compare-title">Thinking of switching? Here is what changes.</h2>
-          <p>How BILLFORCE compares with the typical paid billing app sold to Indian shops.</p>
-        </div>
-        <div class="table-wrap reveal">
-          <table class="cmp">
-            <thead><tr><th scope="col">What you get</th><th scope="col" class="us">BILLFORCE</th><th scope="col">Typical paid billing app</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Price</th><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>₹0, online and on Windows</span></td><td>A yearly plan, often per device or per user</td></tr>
-              <tr><th scope="row">Bills and invoices</th><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No limit</span></td><td>Often capped on lower plans</td></tr>
-              <tr><th scope="row">Works without internet</th><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Yes, the Windows app</span></td><td>Depends on the product</td></tr>
-              <tr><th scope="row">Bill from a phone</th><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Any browser, same books</span></td><td>Often a separate app or add-on</td></tr>
-              <tr><th scope="row">A4 GST invoices with advances</th><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Included, PDF or PNG</span></td><td>Usually included</td></tr>
-              <tr><th scope="row">Recipes, sub-recipes and packaging stock</th><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Included</span></td><td>Usually a separate restaurant edition</td></tr>
-              <tr><th scope="row">Subscription management</th><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Included</span></td><td>Rarely included</td></tr>
-              <tr><th scope="row">Double-entry accounts</th><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Kept for you</span></td><td>Varies; sometimes a higher plan</td></tr>
-              <tr><th scope="row">Your data</th><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Full backups you keep, Excel exports</span></td><td>Varies</td></tr>
-            </tbody>
-            <caption>"Typical paid billing app" describes common plans in the Indian market; check the exact terms of any product you compare.</caption>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing" aria-labelledby="pricing-title">
-      <div class="wrap">
-        <div class="section-head center reveal">
-          <span class="kicker">Pricing</span>
-          <h2 id="pricing-title">One plan. It costs nothing.</h2>
-          <p>Not a free trial and not a basic plan with the good parts locked away. Every feature, for every business, free.</p>
-        </div>
-        <div class="pricing reveal">
-          <div class="plan">
-            <div class="plan-name">BILLFORCE</div>
-            <div class="price"><b>₹0</b><span>/ forever</span></div>
-            <p>Online at billit.billforce.in and the Windows app, with the same features.</p>
-            <ul class="check">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Unlimited bills, items, customers</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>GST bills and A4 invoices</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>WhatsApp bills and UPI QR</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Stock, purchases and accounts</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Recipes, packaging, subscriptions</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Staff logins and permissions</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>GST reports and Excel exports</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Backups and restore</span></li>
-            </ul>
-            <div class="actions">
-              <a class="btn btn-primary btn-lg" href="https://billit.billforce.in/" data-cta="pricing">Start billing free<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn-ghost btn-lg" href="./install/">Download for Windows</a>
-            </div>
-          </div>
-          <div class="plan-side">
-            <h3>What you will never pay for</h3>
-            <ul class="nofee">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Yearly or monthly subscription</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Per-user or per-device charges</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Invoice limits or overage fees</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Premium features or add-ons</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>A card to sign up</li>
-            </ul>
-            <p class="contact-line">Questions before you start? Email <a href="mailto:info@billforce.in">info@billforce.in</a> or message <a href="https://www.instagram.com/billforce.in/" target="_blank" rel="noopener">@billforce.in</a> on Instagram.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="start" class="alt" aria-labelledby="start-title">
-      <div class="wrap">
-        <div class="section-head center reveal">
-          <span class="kicker">Get started</span>
-          <h2 id="start-title">Your first bill in under five minutes.</h2>
-        </div>
-        <ol class="steps reveal">
-          <li class="card">
-            <h3>Register your business</h3>
-            <p>Open <a href="https://billit.billforce.in/">billit.billforce.in</a> and choose “Register Business”. Add your name, address and GSTIN.</p>
-          </li>
-          <li class="card">
-            <h3>Add your items</h3>
-            <p>Type them in with GST rates and HSN codes, or import your list from Excel. Add your logo for the bills.</p>
-          </li>
-          <li class="card">
-            <h3>Bill and send</h3>
-            <p>Print on a receipt printer, download an A4 invoice, or send the bill on WhatsApp in one press.</p>
-          </li>
+        <ol class="hints" aria-hidden="true">
+          <li><span>MOVE TO AIM</span><b>001</b></li>
+          <li><span>CLICK TO GRAB</span><b>002</b></li>
+          <li class="coords" data-coords>X +0.00 · Z +0.00 · —</li>
         </ol>
       </div>
+
+      <div class="grab-card" data-card role="status" hidden>
+        <p class="grab-tag" data-card-tag>[001] FEATURE</p>
+        <p class="grab-title" data-card-title>Offline billing</p>
+        <p class="grab-text" data-card-text></p>
+        <a class="grab-go" href="https://billit.billforce.in/">Start billing free<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <a class="scroll-cue" href="#ways" aria-label="Next: online and offline billing"><span>SCROLL</span><i></i></a>
     </section>
 
-    <section id="faq" aria-labelledby="faq-title">
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape-blue"><div class="tape-run"><span>OFFLINE BILLING ✦ GST BILLS ✦ POS ✦ FREE OF COST ✦ ONLINE BILLING ✦ EASY TO LEARN ✦ UPI QR ✦ PRINT &amp; WHATSAPP ✦&nbsp;</span><span>OFFLINE BILLING ✦ GST BILLS ✦ POS ✦ FREE OF COST ✦ ONLINE BILLING ✦ EASY TO LEARN ✦ UPI QR ✦ PRINT &amp; WHATSAPP ✦&nbsp;</span></div></div>
+      <div class="tape tape-ink"><div class="tape-run"><span>₹0 ✦ NO CARD ✦ NO SUBSCRIPTION ✦ BILL ONLINE ✦ BILL OFFLINE ✦ ₹0 ✦ NO CARD ✦ NO SUBSCRIPTION ✦ BILL ONLINE ✦ BILL OFFLINE ✦&nbsp;</span><span>₹0 ✦ NO CARD ✦ NO SUBSCRIPTION ✦ BILL ONLINE ✦ BILL OFFLINE ✦ ₹0 ✦ NO CARD ✦ NO SUBSCRIPTION ✦ BILL ONLINE ✦ BILL OFFLINE ✦&nbsp;</span></div></div>
+    </div>
+
+    <!-- 01 Online and offline -->
+    <section class="sec" id="ways" aria-labelledby="ways-title">
       <div class="wrap">
-        <div class="section-head center">
-          <span class="kicker">FAQ</span>
-          <h2 id="faq-title">Questions shop owners ask</h2>
+        <header class="sec-head reveal">
+          <p class="mono">[01] TWO WAYS TO BILL</p>
+          <h2 id="ways-title">Online or offline.<br><span class="muted-h">Same easy billing.</span></h2>
+        </header>
+        <div class="ways">
+          <article class="way reveal" data-tilt>
+            <div class="way-top"><span class="tag tag-blue">ONLINE</span><span class="mono">billit.billforce.in</span></div>
+            <h3>Bill in your browser</h3>
+            <p>Open it on any phone, tablet or computer. Nothing to install.</p>
+            <ul class="ticks">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Works on mobile and PC</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sign in from anywhere</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Send bills on WhatsApp</li>
+            </ul>
+            <a class="btn btn-primary" href="https://billit.billforce.in/">Bill online<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <div class="way-device phone" aria-hidden="true"><img src="screens/phone-billing.webp" alt="" loading="lazy" decoding="async"></div>
+          </article>
+          <article class="way way-dark reveal" data-tilt>
+            <div class="way-top"><span class="tag tag-gold">OFFLINE</span><span class="mono">Windows app · .exe</span></div>
+            <h3>Bill without internet</h3>
+            <p>Install once on your Windows PC. Every bill is saved on your computer.</p>
+            <ul class="ticks">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No internet needed</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Your data stays on your PC</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Thermal and A4 printing</li>
+            </ul>
+            <a class="btn btn-gold" href="https://github.com/ajfan6T/billforce-releases/releases/latest/download/Billforce-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download for Windows</a>
+            <div class="way-device laptop" aria-hidden="true"><img src="screens/billing.webp" alt="" loading="lazy" decoding="async"></div>
+          </article>
         </div>
-        <div class="faq">
-          <details><summary>Is BILLFORCE really free?</summary><p>Yes. Online billing at billit.billforce.in and the Windows app are both free, with no subscription, no invoice limit, no trial period and no card. It is the whole program: billing, GST, stock, purchases, accounts, staff logins and reports.</p></details>
-          <details><summary>Do I need the internet?</summary><p>Not with the Windows app: billing, stock, accounts, printing and backups all work offline. Online billing at billit.billforce.in needs the internet and works from any phone, tablet or computer. Both use the same backup, so you can move between them.</p></details>
-          <details><summary>Can I bill from my phone?</summary><p>Yes. Open <a href="https://billit.billforce.in/">billit.billforce.in</a> in the browser of any Android phone, iPhone, tablet or computer and sign in. Every device works on the same live books, so the owner can check today's sales from home.</p></details>
-          <details><summary>Can it make A4 GST invoices with my logo?</summary><p>Yes. Any bill opens as an A4 tax invoice with your logo, address, GSTIN, the customer's GSTIN, bank details, terms and the GST table. Advances the customer paid earlier are adjusted on it. Download it as a PDF or PNG, or print it. <a href="./gst-invoice-generator/">More about invoices</a>.</p></details>
-          <details><summary>Does it work for restaurants and cafés?</summary><p>Yes. Build a menu with recipes and sub-recipes, map ingredient brands and pack sizes, and add packaging per dish. Mark each order dine-in or parcel at the same price; every sale takes its ingredients and packaging out of stock, and the food cost shows per dish. <a href="./restaurant-billing-software/">Restaurant billing</a>.</p></details>
-          <details><summary>Can I manage subscriptions?</summary><p>Yes. Create passes such as a Meal Pass, Juice Pass or Chicken Pass for 5, 7, 14, 15 or 30 days, plan the menu meal by meal for each weekday or each day, sell the pass with full or part payment, and tick off meals as they are served. You always see meals left and money due. <a href="./subscription-management-software/">Subscription management</a>.</p></details>
-          <details><summary>How do I send a bill on WhatsApp?</summary><p>Press <strong>Save &amp; WhatsApp</strong> (Alt+W) on the billing screen. The customer's chat opens with a short message typed in. Online, the message has a link to the bill with your logo; in the Windows app the bill picture is copied, ready to paste.</p></details>
-          <details><summary>Which printers work?</summary><p>Any printer installed on the computer, including 58 mm and 80 mm thermal receipt printers for bills and normal A4 printers for invoices.</p></details>
-          <details><summary>Can I move from my current billing software?</summary><p>Yes. Import your items with their rates, GST and HSN codes from Excel, add your customers, and enter opening stock and balances. You can keep your old software for old bills and start fresh bills in BILLFORCE.</p></details>
-          <details><summary>Is my data safe?</summary><p>Every business's data is kept apart from every other business, online logins go over HTTPS, and owner, manager and cashier logins see only what you allow. You can download a full backup at any time; the Windows app keeps your data on your own PC with automatic backups. Read the <a href="./privacy/">privacy policy</a>.</p></details>
-          <details><summary>Will BILLFORCE file my GST return?</summary><p>No. BILLFORCE prepares the figures you or your accountant need for GSTR-1 and GSTR-3B: the GST summary, sales and purchase registers and the HSN summary, with Excel export. Filing on the GST portal is still done by you or your CA.</p></details>
-        </div>
-        <p class="faq-more">More about installing, backups and running your own server in the <a href="./install/">install guide</a>.</p>
       </div>
     </section>
 
-    <section class="cta" aria-labelledby="cta-title">
+    <!-- 02 Features -->
+    <section class="sec sec-grid" id="features" aria-labelledby="features-title">
       <div class="wrap">
-        <div class="cta-box">
-          <h2 id="cta-title">Open your counter with BILLFORCE today.</h2>
-          <p>Start in the browser in a minute. Install the Windows app later if you want to bill offline.</p>
-          <div class="actions">
-            <a class="btn btn-white btn-lg" href="https://billit.billforce.in/" data-cta="footer">Start billing free<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-outline-light btn-lg" href="https://github.com/ajfan6T/billforce-releases/releases/latest/download/Billforce-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download for Windows</a>
+        <header class="sec-head reveal">
+          <p class="mono">[02] FEATURES</p>
+          <h2 id="features-title">Made for the counter.<br><span class="muted-h">Nothing complicated.</span></h2>
+        </header>
+        <ul class="feats">
+          <li class="feat reveal" data-tilt><span class="feat-num">01</span><span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg></span><h3>Offline billing</h3><p>No internet? Keep billing. Nothing stops.</p></li>
+          <li class="feat reveal" data-tilt><span class="feat-num">02</span><span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span><h3>GST bills</h3><p>CGST, SGST and IGST worked out on every bill.</p></li>
+          <li class="feat reveal" data-tilt><span class="feat-num">03</span><span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg></span><h3>Fast POS</h3><p>Search, tap, print. A bill in seconds.</p></li>
+          <li class="feat reveal" data-tilt><span class="feat-num">04</span><span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span><h3>Easy to learn</h3><p>Simple screens. Anyone learns it in minutes.</p></li>
+          <li class="feat reveal" data-tilt><span class="feat-num">05</span><span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg></span><h3>Print or WhatsApp</h3><p>Thermal receipt, A4 invoice or a WhatsApp bill.</p></li>
+          <li class="feat reveal" data-tilt><span class="feat-num">06</span><span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><h3>UPI QR on bills</h3><p>Customers scan and pay the exact amount.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 03 Free -->
+    <section class="sec free" id="free" aria-labelledby="free-title">
+      <div class="wrap free-inner">
+        <div class="coin-stage reveal" aria-hidden="true">
+          <div class="coin" data-coin>
+            <div class="coin-spin">
+              <i style="--z:-8px"></i><i style="--z:-6px"></i><i style="--z:-4px"></i><i style="--z:-2px"></i><i style="--z:0px"></i><i style="--z:2px"></i><i style="--z:4px"></i><i style="--z:6px"></i><i style="--z:8px"></i>
+              <div class="coin-face coin-front"><span>₹0</span></div>
+              <div class="coin-face coin-back"><span>FREE</span></div>
+            </div>
           </div>
-          <p class="release" data-release>Version {{VERSION}} · Windows 10 or 11 (64-bit) · Billforce-Setup.exe</p>
-          <p class="share">Know a shop owner still paying for billing? <a href="https://wa.me/?text=BILLFORCE%20is%20free%20GST%20billing%2C%20stock%20and%20accounts%20software%20for%20shops%20and%20restaurants.%20Try%20it%3A%20https%3A%2F%2Fbillforce.in%2F" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Share BILLFORCE on WhatsApp</a></p>
+          <div class="coin-shadow"></div>
+        </div>
+        <div class="free-copy reveal">
+          <p class="mono">[03] PRICE</p>
+          <h2 id="free-title">Free of cost.<br><span class="gold">Really ₹0.</span></h2>
+          <p class="free-sub">No card. No subscription. No hidden charges. Every feature is free.</p>
+          <dl class="price-board">
+            <div><dt>SETUP</dt><dd>₹0</dd></div>
+            <div><dt>PER MONTH</dt><dd>₹0</dd></div>
+            <div><dt>PER BILL</dt><dd>₹0</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 How to start -->
+    <section class="sec" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="mono">[04] HOW TO START</p>
+          <h2 id="start-title">Start billing<br><span class="muted-h">in 3 steps.</span></h2>
+        </header>
+
+        <div class="switch reveal" role="tablist" aria-label="Online or offline">
+          <button type="button" role="tab" id="online" aria-controls="panel-online" aria-selected="true" data-tab="online"><span>ONLINE</span><small>billit</small></button>
+          <button type="button" role="tab" id="offline" aria-controls="panel-offline" aria-selected="false" tabindex="-1" data-tab="offline"><span>OFFLINE</span><small>.exe</small></button>
+          <i class="switch-thumb" aria-hidden="true"></i>
+        </div>
+
+        <div class="start-panel" role="tabpanel" id="panel-online" aria-labelledby="online">
+          <ol class="steps">
+            <li class="step"><span class="step-num">1</span><h3>Open billit.billforce.in</h3><p>On your phone or computer, in any browser.</p></li>
+            <li class="step"><span class="step-num">2</span><h3>Register your shop</h3><p>Enter your shop name, mobile number and email.</p></li>
+            <li class="step"><span class="step-num">3</span><h3>Add items and bill</h3><p>Make a bill, then print it or send it on WhatsApp.</p></li>
+          </ol>
+          <div class="terminal" aria-hidden="true">
+            <div class="terminal-bar"><i></i><i></i><i></i><span>billit.billforce.in</span></div>
+            <pre data-type>&gt; open billit.billforce.in
+&gt; register  shop="My Store"  mobile=98XXXXXXXX
+&gt; add item  "Masala tea"  ₹20
+&gt; bill  2 x Masala tea
+✓ Bill #1 saved · ₹40 · sent on WhatsApp</pre>
+          </div>
+          <div class="start-actions">
+            <a class="btn btn-primary btn-lg" href="https://billit.billforce.in/">Open billit.billforce.in<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <div class="start-panel" role="tabpanel" id="panel-offline" aria-labelledby="offline" hidden>
+          <ol class="steps">
+            <li class="step"><span class="step-num">1</span><h3>Download the .exe</h3><p>Get <b>Billforce-Setup.exe</b> from our GitHub releases page.</p></li>
+            <li class="step"><span class="step-num">2</span><h3>Run the installer</h3><p>If Windows says <q>Windows protected your PC</q>, click <b>More info</b>, then <b>Run anyway</b>.</p></li>
+            <li class="step"><span class="step-num">3</span><h3>Open BILLFORCE and bill</h3><p>Create your shop and start billing. No internet needed.</p></li>
+          </ol>
+          <div class="terminal" aria-hidden="true">
+            <div class="terminal-bar"><i></i><i></i><i></i><span>Windows PC</span></div>
+            <pre data-type>&gt; download Billforce-Setup.exe
+&gt; run installer
+  Windows protected your PC › More info › Run anyway
+&gt; open BILLFORCE   (no internet)
+✓ Bill #1 saved on this PC · ₹40 · printed</pre>
+          </div>
+          <div class="start-actions">
+            <a class="btn btn-dark btn-lg" href="https://github.com/ajfan6T/billforce-releases/releases/latest/download/Billforce-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download Billforce-Setup.exe</a>
+            <p class="release mono"><span data-release>Version {{VERSION}} · Windows 10 or 11 (64-bit)</span> · <a href="https://github.com/ajfan6T/billforce-releases/releases">All versions on GitHub</a></p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <!-- @include footer -->
+  <script type="module" src="machine.js"></script>
 </body>
 </html>
