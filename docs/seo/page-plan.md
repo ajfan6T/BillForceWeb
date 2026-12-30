@@ -1,5 +1,9 @@
 # BILLFORCE — page plan
 
+> **December 2026:** the website was redesigned as a single 3D page at the owner's request, with less text.
+> The landing pages below now redirect to the home page. They are kept in git history (merge 3da067b) if
+> they are wanted again.
+
 Six pages to build, in order. Each one gets its own URL, its own title and
 description, and one clear intent. Do not merge them into the homepage; that is
 what is failing today.
